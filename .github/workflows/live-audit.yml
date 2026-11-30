@@ -1,0 +1,34 @@
+name: Live audit
+
+# Audits the production site as crawlers see it: sitemap, robots.txt, every
+# page's metadata and links, the store redirect, and edge delivery
+# (compression and ETag revalidation). A failed scheduled run notifies the
+# person who last changed this schedule.
+on:
+  schedule:
+    - cron: "17 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # The audit uses only Node built-ins, so it needs no dependency install.
+      - name: Audit https://joyhealth.cc
+        run: npm run seo:audit

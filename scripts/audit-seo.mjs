@@ -191,13 +191,37 @@ export async function auditSeo(request) {
   return { pages: pages.size, internalLinks, storeLinks, linkedAssets: assets.size };
 }
 
+/** Pages whose delivery the edge must compress and let crawlers revalidate. */
+export const DELIVERY_PATHS = ["/", "/usana", "/usana.md", "/llms-full.txt", "/sitemap.xml"];
+
+/**
+ * Audit what the edge adds in front of the Worker: compression, and an ETag
+ * that a repeat request can match for a 304. Only production has the edge, so
+ * a local build cannot pass this.
+ */
+export async function auditDelivery(request) {
+  for (const pathname of DELIVERY_PATHS) {
+    const response = await request(pathname, { "accept-encoding": "br, gzip" });
+    assert.equal(response.status, 200, `${pathname} status`);
+    assert.match(response.headers.get("content-encoding") ?? "", /^(?:br|gzip)$/i, `${pathname} must be compressed`);
+    const etag = response.headers.get("etag");
+    assert.ok(etag, `${pathname} must keep an ETag through the edge`);
+    const repeat = await request(pathname, { "accept-encoding": "br, gzip", "if-none-match": etag });
+    assert.equal(repeat.status, 304, `${pathname} must answer its own ETag with 304`);
+  }
+  return { compressed: DELIVERY_PATHS.length };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const origin = new URL(process.argv[2] ?? SITE);
   assert.ok(["http:", "https:"].includes(origin.protocol));
-  const result = await auditSeo((pathname) => fetch(new URL(pathname, origin), {
+  const request = (pathname, headers = {}) => fetch(new URL(pathname, origin), {
     redirect: "manual",
     signal: AbortSignal.timeout(20_000),
-    headers: { "user-agent": "JoyHealth-SEO-Audit/1.0", accept: "text/html,application/xml,text/plain,*/*" },
-  }));
+    headers: { "user-agent": "JoyHealth-SEO-Audit/1.0", accept: "text/html,application/xml,text/plain,*/*", ...headers },
+  });
+  const result = await auditSeo(request);
+  // Delivery depends on the production edge; a local origin skips it.
+  if (origin.origin === SITE) Object.assign(result, await auditDelivery(request));
   console.log(`SEO audit passed for ${origin.origin}: ${JSON.stringify(result)}`);
 }

@@ -25,7 +25,13 @@ npm run check
 ## Cloudflare deployment
 
 Production is defined by `wrangler.jsonc` and deploys the Vinext build output
-to the `joy-health` Worker. Cloudflare Workers Builds should use:
+to the `joy-health` Worker.
+
+Pushing to `main` does not deploy by itself: as of 2026-11-30 the Worker has
+no Git repository connected in Cloudflare Workers Builds. Until one is, release
+with `npm run deploy` after pushing, then confirm the change on the live site.
+Connecting the repository needs the GitHub repository owner to authorize
+Cloudflare's GitHub app. Once connected, Workers Builds should use:
 
 ```text
 Production branch: main

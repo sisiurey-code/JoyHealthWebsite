@@ -95,22 +95,30 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "If-None-Match: $(curl -s -D - -o /d
 The Markdown response should identify its HTML canonical in the `Link` header
 and have no `X-Robots-Tag` exclusion. `npm run seo:audit` also checks that public
 twins, both `llms` files, and the store redirect have no indexing exclusions,
-and that `robots.txt` makes no content-use declaration. Run it after deployment
-to distinguish the verified local build from the currently installed behavior.
+and that `robots.txt` makes no content-use declaration. Against production it
+also checks delivery: key pages, a twin, `llms-full.txt`, and the sitemap must
+arrive compressed with an ETag that answers a repeat request with `304`. Run it
+after deployment to distinguish the verified local build from the currently
+installed behavior. The `Live audit` GitHub workflow runs the same audit every
+Monday and on demand; a failed scheduled run notifies whoever last changed that
+workflow's schedule.
 
-The last command should print `304`; Cloudflare may weaken the ETag when it
-compresses a response, and the Worker compares tags weakly. HTML keeps its ETag
-only because of the zone's Cache Rule "ETags" (expression: hostname equals
-`joyhealth.cc`; action: eligible for cache, Respect strong ETags). Without that
-rule, Cloudflare's HTML features, such as Email Obfuscation, Automatic HTTPS
-Rewrites, Rocket Loader, Cloudflare Fonts, and Replace insecure JavaScript
-libraries, drop the ETag from HTML while Markdown, text, and data files keep
-theirs. The rule also turns off Rocket Loader, Email Obfuscation, and
-Automatic HTTPS Rewrites for the hostname, whatever their zone toggles say, so
-revisit it before publishing an email address on the site. On 2026-09-24 the
-rule first used a full-URI wildcard of `joyhealth.cc` with no `*`, which
-matched nothing; matching the hostname fixed it. If this check prints `200`,
-confirm the rule still exists and matches.
+The last command should print `304`. Cloudflare compresses responses and turns
+the Worker's strong ETags into weak ones (`W/"…"`); the Worker compares tags
+weakly, so revalidation still works. HTML keeps a weak ETag only while no
+Cloudflare feature rewrites HTML, because rewriting removes the ETag. As of
+2026-11-30 these are off for the zone: Rocket Loader, Email Address
+Obfuscation, Automatic HTTPS Rewrites, Replace insecure JavaScript libraries,
+Cloudflare Fonts, and Web Analytics (RUM) automatic injection. Turning any of
+them on, including Web Analytics, drops the HTML ETag, and the audit fails.
+Web Analytics also counts visits, which the repository's privacy rules avoid.
+
+The zone's Cache Rule "ETags" (hostname equals `joyhealth.cc`; eligible for
+cache) keeps its "Respect strong ETags" setting switched off. With it on,
+Cloudflare leaves bodies untouched, which kept the strong ETag but disabled
+compression for every response; that was the configuration from 2026-09-24
+until 2026-11-30. If the `304` check prints `200`, look for a re-enabled HTML
+feature before changing the rule.
 
 Optional account-side tools, requiring separate authorization before changes:
 

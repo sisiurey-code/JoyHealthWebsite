@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { auditSeo, sitemapEntries } from "../scripts/audit-seo.mjs";
+import { auditDelivery, auditSeo, DELIVERY_PATHS, sitemapEntries } from "../scripts/audit-seo.mjs";
 import { markdownPath, pageToMarkdown, stubWorkerRuntime } from "../scripts/build-agent-files.mjs";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -1373,6 +1373,20 @@ test("sitemap audit rejects corrupted XML, duplicates, noncanonical URLs, and di
     valid.replace("</url>", "<lastmod>2026-02-30</lastmod></url>"),
     valid.replace("</url>", "<lastmod>2999-01-01</lastmod></url>"),
   ]) assert.throws(() => sitemapEntries(wrap(body)), body);
+});
+
+test("delivery audit requires edge compression and a revalidating ETag", async () => {
+  const edge = ({ encoding = "br", etag = 'W/"abc"', revalidates = true } = {}) => async (_pathname, headers) => {
+    if (headers["if-none-match"]) return new Response(null, { status: revalidates && headers["if-none-match"] === etag ? 304 : 200 });
+    const responseHeaders = new Headers();
+    if (encoding) responseHeaders.set("content-encoding", encoding);
+    if (etag) responseHeaders.set("etag", etag);
+    return new Response("body", { status: 200, headers: responseHeaders });
+  };
+  assert.deepEqual(await auditDelivery(edge()), { compressed: DELIVERY_PATHS.length });
+  await assert.rejects(auditDelivery(edge({ encoding: "" })), /must be compressed/);
+  await assert.rejects(auditDelivery(edge({ etag: "" })), /must keep an ETag/);
+  await assert.rejects(auditDelivery(edge({ revalidates: false })), /with 304/);
 });
 
 async function sitemapPaths() {
