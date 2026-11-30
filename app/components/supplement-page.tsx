@@ -15,7 +15,7 @@ import {
 import { productStoreLinkPath, STORE_LINK_REL } from "../lib/reps";
 import { buildBreadcrumbJsonLd, buildSupplementJsonLd } from "../lib/seo";
 import { LABEL_TRANSCRIBED_ON, PRODUCT_LABELS, type ProductLabel } from "../lib/supplement-labels";
-import type { SupplementProduct } from "../lib/supplements";
+import { SUPPLEMENT_PRODUCTS, type SupplementProduct } from "../lib/supplements";
 import {
   responsiveProductSources,
   USANA_PRODUCT_IMAGES,
@@ -123,6 +123,8 @@ export function SupplementPage({
   };
   const renumber = (node: ReactNode) => renumberCitations(node, (index) => citeFor(pageUrl(index)));
   const related = relatedGuides.map((key) => getGuide(key) as NutritionGuide);
+  // Every label page links every other one, so each is reachable from any of them.
+  const otherLabels = SUPPLEMENT_PRODUCTS.filter(({ key }) => key !== product.key);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Supplements", path: "/usana" },
@@ -334,6 +336,23 @@ export function SupplementPage({
               </h3>
               <p>Each product side by side, with testing records and where the labels overlap.</p>
             </li>
+          </ul>
+        </nav>
+
+        <nav className="related-guides" aria-labelledby="other-labels-title">
+          <div>
+            <p className="eyebrow">More labels</p>
+            <h2 id="other-labels-title">Other supplement labels</h2>
+          </div>
+          <ul>
+            {otherLabels.map((other) => (
+              <li key={other.path}>
+                <h3>
+                  <Link href={other.path}>{other.name}</Link>
+                </h3>
+                <p>{other.summary}</p>
+              </li>
+            ))}
           </ul>
         </nav>
 

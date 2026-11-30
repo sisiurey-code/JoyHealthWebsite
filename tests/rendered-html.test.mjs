@@ -1752,6 +1752,20 @@ test("allows public crawling without declaring content-use permissions and serve
   assert.equal((await response.text()).trim(), keyFile.replace(/\.txt$/, ""));
 });
 
+test("links every supplement label page from every other one", async () => {
+  for (const path of SUPPLEMENT_PAGES) {
+    const html = await (await render(path)).text();
+    const block = html.match(/<nav class="related-guides" aria-labelledby="other-labels-title">[\s\S]*?<\/nav>/i);
+    assert.ok(block, `${path}: other labels block`);
+    const linked = [...block[0].matchAll(/href="(\/supplements\/[a-z0-9-]+)"/g)].map(([, href]) => href);
+    assert.deepEqual(
+      linked.toSorted(),
+      SUPPLEMENT_PAGES.filter((other) => other !== path).toSorted(),
+      `${path}: links each other label page once and not itself`,
+    );
+  }
+});
+
 test("keeps HTML section ids as Markdown heading anchors", async () => {
   const markdown = await (await requestWithAccept("/supplements/magnecal-d.md", "*/*")).text();
   const html = await (await render("/supplements/magnecal-d")).text();
