@@ -196,7 +196,8 @@ export function UsanaCatalogDock() {
             <div>
               <h2>Compare the label, not just the product name.</h2>
               <p>
-                Check the serving size, Supplement Facts, and specific ingredients before choosing.
+                Check the serving size, the Supplement Facts, and the
+                ingredients before you choose.
               </p>
             </div>
             <div className="usana-catalog-action">

@@ -153,10 +153,10 @@ export default function Home() {
                 A few supplements, looked at closely.
               </h2>
               <p>
-                A small selection that changes as formulas do. Each product
-                appears with its current Supplement Facts label and a note on
-                how it overlaps with the others, with the evidence and the
-                caveats sitting right beside it.
+                This is a small selection, and it changes as formulas do. Each
+                product is shown with its current Supplement Facts label, a note
+                on how it overlaps with the others, and the evidence and caveats
+                right beside it.
               </p>
               <div className="product-feature-actions">
                 <Link className="primary-link" href="/usana#products">
@@ -199,9 +199,9 @@ export default function Home() {
               </p>
               <h2 id="standards-title">How every guide gets made.</h2>
               <p>
-                We synthesize research, provide sources, and separate evidence
-                from interpretation. Joy Health provides general education,
-                not medical advice, diagnosis, or treatment.
+                We read the research, link our sources, and keep the evidence
+                separate from our interpretation. Joy Health provides general
+                education, not medical advice, diagnosis, or treatment.
               </p>
             </header>
             <ol className="method-list">

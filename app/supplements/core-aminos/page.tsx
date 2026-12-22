@@ -16,10 +16,16 @@ const sources = [
     title: "Daily Value on the Nutrition and Supplement Facts Labels",
     url: "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels",
     publisher: "U.S. Food and Drug Administration",
-    note: "Used for the current calcium Daily Value of 1,300 mg. Content current as of March 5, 2024; read September 23, 2026.",
+    note: "Used for the current calcium Daily Value of 1,300 mg. Content current as of March 5, 2024.",
   },
   ODS_EXERCISE,
   NSF_LISTING,
+  {
+    title: "Zoloft (sertraline hydrochloride): prescribing information",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    publisher: "Viatris, on NIH DailyMed",
+    note: "Used for tryptophan and serotonin syndrome. Limitation: one antidepressant's label; others have their own.",
+  },
 ] as const;
 
 export default function CoreAminosPage() {
@@ -29,9 +35,9 @@ export default function CoreAminosPage() {
       sources={sources}
       lede={
         <>
-          One scoop of Core Aminos lists nine essential amino acids totaling
-          5,050 mg, led by 2,000 mg of leucine, plus 1,500 mg of calcium
-          beta-hydroxy beta-methylbutyrate, known as calcium HMB. The label
+          The Core Aminos label lists nine essential amino acids in one scoop,
+          totaling 5,050 mg and led by 2,000 mg of leucine. It also lists 1,500
+          mg of calcium beta-hydroxy beta-methylbutyrate, known as calcium HMB. The label
           says how to mix a scoop but not how many to take in a day.
           <Citation source={1} />
         </>
@@ -41,8 +47,8 @@ export default function CoreAminosPage() {
           <p>
             The calcium line has a percentage error. It lists 290 mg of calcium
             as 29% of the Daily Value, but the Daily Value FDA uses for calcium
-            is 1,300 mg, which makes 290 mg about 22%. 29% is what 290 mg would
-            be against a 1,000 mg reference.
+            is 1,300 mg, which makes 290 mg about 22%. The printed 29% would be
+            right against a 1,000 mg reference.
             <Citation source={1} /><Citation source={2} />
           </p>
           <p>
@@ -74,6 +80,15 @@ export default function CoreAminosPage() {
       checks={
         <>
           <li>
+            <strong>Antidepressants.</strong> A scoop has 100 mg of
+            L-tryptophan.
+            <Citation source={1} /> The U.S. label for sertraline (Zoloft)
+            lists tryptophan among the things that raise the risk of serotonin
+            syndrome, which can be life-threatening.
+            <Citation source={5} /> If you take an antidepressant or another
+            medicine that affects serotonin, ask a pharmacist first.
+          </li>
+          <li>
             <strong>HMB over months.</strong> NIH says 3 g of HMB a day appears
             safe for short-term use in adults, but there is no expert consensus
             on its value or safety over several months or longer, and it has not
@@ -102,7 +117,7 @@ export default function CoreAminosPage() {
           </li>
         </>
       }
-      relatedGuides={["protein-and-fiber", "supplement-evidence-and-safety"]}
+      relatedGuides={["supplements-and-medicines", "protein-and-fiber", "supplement-evidence-and-safety"]}
     />
   );
 }

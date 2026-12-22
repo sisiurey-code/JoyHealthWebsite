@@ -4,6 +4,7 @@ import { GOAL_PATHS, type GoalPath } from "../lib/goal-paths";
 function GoalIcon({ icon }: Readonly<{ icon: GoalPath["icon"] }>) {
   const shapes = {
     plate: <><circle cx="16" cy="16" r="11" /><circle cx="16" cy="16" r="6" /></>,
+    hands: <path d="M16 13c-2-4-8-3-8 1 0 4 8 8 8 8s8-4 8-8c0-4-6-5-8-1zM5 25c4 3 18 3 22 0" />,
     dumbbell: <path d="M5 12v8M9 9v14M23 9v14M27 12v8M9 16h14" />,
     puzzle: <path d="M7 9h6a3 3 0 1 1 6 0h6v6a3 3 0 1 0 0 6v6h-6a3 3 0 1 1-6 0H7z" />,
     label: <><rect x="7" y="5" width="18" height="22" rx="2" /><path d="M11 11h10M11 15h10M11 19h6" /></>,

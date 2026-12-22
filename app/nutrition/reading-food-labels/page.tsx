@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Citation } from "../../components/citation";
 import { GuideBreadcrumbs } from "../../components/guide-breadcrumbs";
 import { GuideContents } from "../../components/guide-contents";
+import { LastUpdated } from "../../components/last-updated";
 import { RelatedGuides } from "../../components/related-guides";
 import { JsonLd } from "../../components/json-ld";
 import {
-  formatEditorialDate,
   READING_FOOD_LABELS_GUIDE,
 } from "../../lib/publications";
 import {
@@ -33,22 +33,17 @@ export default function FoodLabelsGuide() {
           <p className="eyebrow">Nutrition guide</p>
           <h1>{title}</h1>
           <p className="guide-dek">
-            This guide follows FDA consumer guidance for Nutrition Facts labels
-            on packaged foods the agency regulates in the United States. It
-            explains what the fields mean and offers a repeatable reading
-            order; it does not set personal targets or decide whether a food is
-            right for you.
-            <Citation source={1} />
+            This guide explains what each part of a U.S. Nutrition Facts label
+            means and gives you an order for reading it. It follows FDA&apos;s
+            consumer guidance for the packaged foods the agency regulates.
+            <Citation source={1} /> It does not set personal targets or decide
+            whether a food is right for you.
           </p>
           <div className="guide-meta" role="group" aria-label="Article details">
             <p>
               Prepared by <strong>Joy Health</strong>
             </p>
-            <p>
-              <time dateTime={guide.datePublished}>
-                {`Published ${formatEditorialDate(guide.datePublished)}`}
-              </time>
-            </p>
+            <LastUpdated page={guide} />
           </div>
         </header>
 
@@ -61,24 +56,23 @@ export default function FoodLabelsGuide() {
           <div className="guide-copy">
             <p>
               The most useful first question is not whether the package is
-              healthy. It is: what amount does this panel describe? FDA says a
+              healthy. It is how much food the numbers describe. FDA says a
               serving size reflects the amount people typically eat or drink,
-              not a recommended amount. The per-serving calorie and nutrient
-              amounts use that serving as their basis; some labels also show a
-              separate per-package column.
+              not a recommended amount. Calories and nutrients are listed for
+              that serving, and some labels also show a separate per-package
+              column.
               <Citation source={1} />
             </p>
             <p>
-              That makes the label a structured comparison tool, not a score.
-              Joy Health&apos;s interpretation is to begin with serving
-              information, compare like with like, and then read only the
-              nutrients that answer the question you actually have.
+              That makes the label a tool for comparing foods, not a score. Our
+              approach is to start with the serving, compare like with like, and
+              then read only the nutrients that answer your question.
             </p>
             <aside className="key-point" aria-label="Key point">
-              <strong>Start with the denominator.</strong> If a package contains
-              two servings and you use the full package, the displayed amounts
-              generally need to be doubled unless a separate per-package column
-              is already shown.
+              <strong>Check how much you will actually eat.</strong> If a
+              package holds two servings and you finish it, you generally need
+              to double the amounts, unless the label already has a separate
+              per-package column.
               <Citation source={1} />
             </aside>
           </div>
@@ -88,66 +82,64 @@ export default function FoodLabelsGuide() {
           <h2 id="evidence-title">What each part of the Nutrition Facts label means</h2>
           <div className="guide-copy">
             <p>
-              The sources for this guide are FDA regulatory and consumer
-              guidance. They establish how these FDA-regulated U.S. label
-              fields are meant to be read. They do not test whether reading a
-              label changes a person&apos;s health, so the claims here stay with
-              label mechanics.
+              This section follows FDA&apos;s regulatory and consumer guidance,
+              which sets out how these label fields are meant to be read. That
+              guidance does not test whether reading a label changes
+              anyone&apos;s health, and we don&apos;t claim that it does.
             </p>
             <dl className="label-terms">
               <div>
                 <dt>Serving information</dt>
                 <dd>
-                  Serving size is standardized for comparison and reflects a
-                  typical amount consumed. It is not a recommendation. Calories
-                  and nutrient quantities in the per-serving column refer to
-                  that amount; some labels also show a separate per-package
-                  column.
+                  Serving sizes are standardized so that foods can be compared.
+                  They reflect what people typically eat, and they are not a
+                  recommendation. The calories and nutrients in the per-serving
+                  column refer to that amount, and some labels also show a
+                  separate per-package column.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Percent Daily Value</dt>
                 <dd>
-                  Percent Daily Value, or %DV, shows how much one serving
-                  contributes to the Daily Value for an individual nutrient,
-                  based on a 2,000-calorie reference diet. FDA&apos;s general guide calls 5% DV or less low and 20% DV or
-                  more high for that nutrient per serving.
+                  Percent Daily Value, or %DV, shows how much one serving adds
+                  toward the Daily Value for a nutrient, based on a
+                  2,000-calorie reference diet. FDA&apos;s general guide calls
+                  5% DV or less low and 20% DV or more high for that nutrient
+                  per serving.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Total and added sugars</dt>
                 <dd>
-                  Total Sugars includes naturally occurring and added sugars.
-                  When a label says &ldquo;Includes X g Added Sugars,&rdquo;
-                  that amount is part of Total Sugars, not an extra amount to
-                  add again. FDA allows single-ingredient sugars and syrups to
-                  omit the added-sugars gram declaration while still showing
-                  percent Daily Value.
+                  Total Sugars counts both naturally occurring and added sugars.
+                  When a label says “Includes X g Added Sugars,” that amount is
+                  already inside Total Sugars, so don&apos;t add it again. FDA
+                  lets single-ingredient sugars and syrups leave out the
+                  added-sugars grams while still showing the percent Daily
+                  Value.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Ingredient list</dt>
                 <dd>
-                  FDA says ingredients are generally listed from greatest to
-                  least predominance by weight. Joy Health interprets that as a
-                  relative order, not an exact percentage breakdown. FDA also
-                  notes that some ingredients may be grouped under terms such
-                  as flavors or spices while certain incidental additives are
-                  exempt.
+                  FDA says ingredients are generally listed by weight, from most
+                  to least. We read that as an order, not as exact percentages.
+                  FDA also notes that some ingredients may be grouped under
+                  terms such as flavors or spices, and that certain incidental
+                  additives are exempt.
                   <Citation source={2} />
                 </dd>
               </div>
               <div>
                 <dt>Allergen information</dt>
                 <dd>
-                  A Contains statement can identify major food allergens, but
-                  not every allergen-containing product uses that format. FDA
-                  advises reading the complete ingredient information every
-                  time because formulations can change. May contain statements
-                  are voluntary.
+                  A Contains statement can name major food allergens, but not
+                  every product with an allergen uses one. FDA advises reading
+                  the complete ingredient information every time, because
+                  formulas can change. May contain statements are voluntary.
                   <Citation source={3} />
                 </dd>
               </div>
@@ -160,20 +152,20 @@ export default function FoodLabelsGuide() {
           <div className="guide-copy">
             <ol className="reading-steps">
               <li>
-                <h3>Find the serving basis.</h3>
+                <h3>Find the serving size.</h3>
                 <p>
-                  Read both serving size and servings per container before any
-                  other number. Decide whether you are looking at one serving,
-                  part of one, or more than one.
+                  Read the serving size and the servings per container before
+                  any other number. Then decide whether you are having one
+                  serving, part of one, or more than one.
                   <Citation source={1} />
                 </p>
               </li>
               <li>
                 <h3>Make the comparison fair.</h3>
                 <p>
-                  When comparing two products, first check whether their serving
-                  sizes match. Joy Health uses this as a like-for-like rule
-                  because different bases can make side-by-side numbers
+                  When you compare two products, check first whether their
+                  serving sizes match. This like-for-like check is our own rule.
+                  Different serving sizes can make side-by-side numbers
                   misleading.
                   <Citation source={1} />
                 </p>
@@ -181,33 +173,30 @@ export default function FoodLabelsGuide() {
               <li>
                 <h3>Read the amount and %DV together.</h3>
                 <p>
-                  Use the grams, milligrams, or micrograms for the quantity,
-                  then %DV for context. Remember that the 5% and 20% guide
-                  describes one nutrient in one serving, not the food as a
-                  whole.
+                  Use the grams, milligrams, or micrograms for the quantity and
+                  the %DV for context. The 5% and 20% guide describes one
+                  nutrient in one serving, not the food as a whole.
                   <Citation source={1} />
                 </p>
               </li>
               <li>
                 <h3>Keep total and added sugars separate.</h3>
                 <p>
-                  When the label says &ldquo;Includes X g Added Sugars,&rdquo;
-                  read that amount as part of Total Sugars. Do not add the two
-                  lines together. Single-ingredient sugars and syrups can omit
-                  the added-sugars grams while still showing percent Daily
-                  Value.
+                  Added sugars are already counted in Total Sugars, so
+                  don&apos;t add the two lines together. A single-ingredient
+                  sugar or syrup may show only the percent Daily Value for added
+                  sugars.
                   <Citation source={1} />
                 </p>
               </li>
               <li>
                 <h3>Finish with the rest of the package.</h3>
                 <p>
-                  Use the ingredient list for relative ingredient order. If an
-                  allergy question is relevant, read the complete ingredient
+                  Use the ingredient list to see which ingredients weigh the
+                  most. If allergies are a concern, read the complete ingredient
                   information rather than relying only on a Contains or May
                   contain line.
-                  <Citation source={2} />
-                  <Citation source={3} />
+                  <Citation source={2} /><Citation source={3} />
                 </p>
               </li>
             </ol>
@@ -215,11 +204,11 @@ export default function FoodLabelsGuide() {
             <div className="worked-example">
               <p className="eyebrow">A narrow example</p>
               <p>
-                Imagine two products with the same serving size. One lists 4%
-                DV sodium and the other 22% DV. On FDA&apos;s scale, the first is
-                low in sodium per serving and the second is high. That comparison
-                says nothing by itself about their other nutrients,
-                ingredients, price, taste, or fit in a broader eating pattern.
+                Imagine two products with the same serving size. One lists 4% DV
+                for sodium and the other 22% DV. On FDA&apos;s scale, the first
+                is low in sodium per serving and the second is high. That tells
+                you nothing about their other nutrients, ingredients, price, or
+                taste, or about how either one fits the rest of what you eat.
                 <Citation source={1} />
               </p>
             </div>
@@ -231,38 +220,39 @@ export default function FoodLabelsGuide() {
           <div className="guide-copy">
             <ul className="limit-list">
               <li>
-                Daily Values are general U.S. labeling references, not exact
+                Daily Values are general references for U.S. labels, not exact
                 personal requirements. Needs and priorities can vary.
                 <Citation source={1} />
               </li>
               <li>
-                A label describes selected quantities. It cannot, by itself,
-                decide whether a food is good or bad or how it fits a whole
-                eating pattern. This is Joy Health interpretation.
+                A label lists selected amounts. It can&apos;t tell you by itself
+                whether a food is good or bad, or how it fits everything else
+                you eat. This is our interpretation.
               </li>
               <li>
-                Ingredient order shows relative predominance by weight, not
-                exact proportions or the health effect of an ingredient.
+                Ingredient order shows which ingredients weigh more than others.
+                It does not give exact proportions or tell you what an
+                ingredient does to your health.
                 <Citation source={2} />
               </li>
               <li>
-                Allergen labels have important boundaries. FDA says not all
-                products use a Contains statement, so it advises reading the
-                whole ingredient list, and it describes advisory statements
-                such as May contain as voluntary.
-                <Citation source={3} /> Joy Health infers that a missing
-                statement is not, by itself, an allergen-free guarantee.
+                Allergen labels have limits. FDA says not every product uses a
+                Contains statement, so it advises reading the whole ingredient
+                list, and it describes advisory statements such as May contain
+                as voluntary.
+                <Citation source={3} /> We infer that a missing statement is
+                not, by itself, a guarantee that a food is free of an allergen.
               </li>
               <li>
                 This guide does not cover Supplement Facts labels, restaurant
-                menus, every nonpackaged food, or every food regulated by an
-                agency other than FDA.
+                menus, unpackaged foods, or foods regulated by agencies other
+                than FDA.
               </li>
             </ul>
             <p>
-              If you have a diagnosed or suspected food allergy, a medical
-              condition, or a prescribed diet, use qualified professional
-              guidance for decisions that depend on your circumstances.
+              If you have a food allergy or suspect one, a medical condition, or
+              a prescribed diet, talk with a doctor or registered dietitian
+              about what is safe for you to eat.
             </p>
           </div>
         </section>
@@ -271,10 +261,9 @@ export default function FoodLabelsGuide() {
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              All three sources were read on August 22, 2026. They are FDA
-              consumer or regulatory guidance for FDA-regulated packaged foods
-              in the United States, not clinical studies or individualized
-              nutrition guidance. No commercial conflicts were disclosed.
+              These sources are FDA guidance for the packaged foods it regulates in the United States,
+              not clinical studies or personal nutrition advice. No commercial
+              conflicts were disclosed.
             </p>
             <ol className="source-list">
               <li id="source-1">
@@ -323,8 +312,9 @@ export default function FoodLabelsGuide() {
           <div>
             <p>
               Joy Health is an educational publisher, not a medical practice.
-              This guide was checked against the claim-source record created for
-              this page. No external clinical reviewer participated.
+              The reading order and examples are our own interpretation, built
+              from the sources above. No external clinical reviewer
+              participated.
             </p>
             <Link href="/standards">Read our editorial standards</Link>
           </div>

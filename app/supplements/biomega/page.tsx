@@ -28,7 +28,7 @@ const sources = [
     title: "Response to the Petition for a Health Claim for Eicosapentaenoic Acid and Docosahexaenoic Acid and Reduction of Blood Pressure in the General Population (Docket No. FDA-2014-Q-1146)",
     url: "https://www.fda.gov/media/128043/download",
     publisher: "U.S. Food and Drug Administration, letter to the Global Organization for EPA and DHA Omega-3s, 2019",
-    note: "Used for FDA's conclusion, for the purpose of qualified health claims and from bleeding-risk trials, that supplements providing no more than 5 g a day of EPA and DHA are safe and lawful when used as labeled, and its finding of not enough evidence above 5 g. Read September 23, 2026.",
+    note: "Used for FDA's conclusion, for the purpose of qualified health claims and from bleeding-risk trials, that supplements providing no more than 5 g a day of EPA and DHA are safe and lawful when used as labeled, and its finding of not enough evidence above 5 g.",
   },
   odsSheet("Vitamin D", "VitaminD", "Used for where vitamin D toxicity comes from."),
   ODS_EXERCISE,
@@ -69,21 +69,20 @@ export default function BiOmegaPage() {
           below, and NIH notes that vitamin D toxicity almost always comes
           from supplements.
           <Citation source={5} /> Fish oil has no UL. In a letter about
-          qualified health claims, FDA concluded from bleeding-risk trials
-          that supplements providing no more than 5 g of EPA and DHA a day,
-          used as labeled, are safe and lawful for that purpose, and it found
-          not enough evidence to say the same above 5 g; two capsules provide
-          1.1 g.
+          qualified health claims, FDA concluded from bleeding-risk trials that
+          supplements providing no more than 5 g of EPA and DHA a day, used as
+          labeled, are safe and lawful for that purpose. It did not find enough
+          evidence to say the same above 5 g. Two capsules provide 1.1 g.
           <Citation source={4} />
         </p>
       }
       testing={
         <>
           <p>
-            Yes. BiOmega is certified to NSF/ANSI 173: NSF&apos;s official listing for
-            USANA&apos;s Salt Lake City facility names &ldquo;OPTIMIZERS™,
-            BiOmega™&rdquo; under NSF/ANSI 173, the dietary supplement
-            standard, with a recommended daily serving of 2 gelcaps.
+            Yes. BiOmega is certified to NSF/ANSI 173, the dietary supplement
+            standard. NSF&apos;s official listing for USANA&apos;s Salt Lake
+            City facility names &ldquo;OPTIMIZERS™, BiOmega™,&rdquo; with a
+            recommended daily serving of 2 gelcaps.
             <Citation source={2} /> NIH describes this kind of third-party
             certification as giving some assurance that a product contains the
             labeled ingredients.
@@ -118,12 +117,12 @@ export default function BiOmegaPage() {
             atrial fibrillation in people with or at high risk of heart
             disease.
             <Citation source={3} /> Those trials used different products at
-            several times this dose, so ask a clinician if you have a heart
-            rhythm condition rather than assuming either way.
+            several times this dose, so if you have a heart rhythm condition,
+            ask your doctor rather than assuming either way.
           </li>
           <li>
-            <strong>Surgery.</strong> FDA notes that a clinician may ask you to
-            stop supplements two or three weeks before a procedure, in part
+            <strong>Surgery.</strong> FDA notes that a health professional may
+            ask you to stop supplements two or three weeks before a procedure, in part
             because of bleeding risk.
             <Citation source={7} />
           </li>
@@ -134,7 +133,7 @@ export default function BiOmegaPage() {
           </li>
         </>
       }
-      relatedGuides={["supplement-evidence-and-safety", "reading-food-labels"]}
+      relatedGuides={["supplements-and-medicines", "supplement-evidence-and-safety", "reading-food-labels"]}
     />
   );
 }

@@ -16,7 +16,7 @@ const sources = [
     title: "CoQuinone 30 product data (USANA's current catalog entry)",
     url: "https://api.usana.com/cart/productGroup/byProduct/123.010102",
     publisher: "USANA Health Sciences",
-    note: "The data behind USANA's product page, used for the current item number and the label it links to. Read September 23, 2026.",
+    note: "The data behind USANA's product page, used for the current item number and the label it links to.",
   },
   nccihPage("Coenzyme Q10", "coenzyme-q10", "Used for interactions with warfarin, insulin, and some cancer treatments, and for reported side effects. Limitation: last updated January 2019."),
   nccihPage(
@@ -96,7 +96,7 @@ export default function CoQuinonePage() {
           </li>
         </>
       }
-      relatedGuides={["supplement-evidence-and-safety", "reading-food-labels"]}
+      relatedGuides={["supplements-and-medicines", "supplement-evidence-and-safety", "reading-food-labels"]}
     />
   );
 }

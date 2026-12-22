@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import {
   formatEditorialDate,
   INDEXABLE_PUBLICATIONS,
+  lastUpdated,
 } from "./lib/publications";
 import { absoluteUrl } from "./lib/seo";
 
@@ -16,10 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (locations.has(url)) throw new Error(`Duplicate sitemap URL: ${url}`);
     locations.add(url);
 
-    const lastModified =
-      ("dateModified" in publication && publication.dateModified) ||
-      ("datePublished" in publication && publication.datePublished) ||
-      undefined;
+    const lastModified = lastUpdated(publication);
     if (lastModified) {
       // Reuse strict calendar validation; builds never manufacture freshness.
       formatEditorialDate(lastModified);

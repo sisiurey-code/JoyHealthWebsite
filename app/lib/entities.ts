@@ -2,7 +2,8 @@
  * Topics each page is about, linked to Wikidata and English Wikipedia so
  * search and answer engines can match a page to the entity it discusses
  * rather than to a string. Every identifier was resolved against the
- * Wikidata API on September 24, 2026 (label and enwiki sitelink checked).
+ * Wikidata API on September 24, 2026, or December 21, 2026 for the
+ * older-adult guides' topics (label and enwiki sitelink checked).
  * Add an entity to a page only when the visible page discusses it.
  */
 export const ENTITIES = {
@@ -35,6 +36,12 @@ export const ENTITIES = {
   dietaryReferenceIntake: { name: "Dietary Reference Intake", wikidata: "Q1412867", wikipedia: "Dietary_Reference_Intake" },
   drinkingWater: { name: "Drinking water", wikidata: "Q7892", wikipedia: "Drinking_water" },
   sportsDrink: { name: "Sports drink", wikidata: "Q949948", wikipedia: "Sports_drink" },
+  strengthTraining: { name: "Strength training", wikidata: "Q12834857", wikipedia: "Strength_training" },
+  drugInteraction: { name: "Drug interaction", wikidata: "Q718753", wikipedia: "Drug_interaction" },
+  warfarin: { name: "Warfarin", wikidata: "Q113368879", wikipedia: "Warfarin" },
+  apixaban: { name: "Apixaban", wikidata: "Q414462", wikipedia: "Apixaban" },
+  levothyroxine: { name: "Levothyroxine", wikidata: "Q773449", wikipedia: "Levothyroxine" },
+  vitaminK: { name: "Vitamin K", wikidata: "Q182338", wikipedia: "Vitamin_K" },
   fda: { name: "U.S. Food and Drug Administration", wikidata: "Q204711", wikipedia: "Food_and_Drug_Administration" },
   nsf: { name: "NSF International", wikidata: "Q6955296", wikipedia: "National_Sanitation_Foundation" },
   usana: { name: "USANA Health Sciences", wikidata: "Q2502355", wikipedia: "USANA_Health_Sciences" },
@@ -75,6 +82,8 @@ export const PAGE_TOPICS: Readonly<Record<string, PageTopics>> = {
   "supplement-evidence-and-safety": { about: ["dietarySupplement"], mentions: ["fda"] },
   "electrolyte-drinks": { about: ["sportsDrink"], mentions: ["drinkingWater"] },
   creatine: { about: ["creatine"], mentions: ["dietarySupplement"] },
+  "protein-for-older-adults": { about: ["protein"], mentions: ["strengthTraining", "creatine"] },
+  "supplements-and-medicines": { about: ["drugInteraction", "dietarySupplement"], mentions: ["warfarin", "apixaban", "levothyroxine", "vitaminK", "calcium", "coq10"] },
   cellsentials: { about: ["multivitamin"], mentions: ["magnesium", "calcium", "vitaminD", "niacin", "nsf"] },
   healthpak: { about: ["multivitamin"], mentions: ["magnesium", "calcium", "niacin", "lipoicAcid", "curcumin", "nsf"] },
   procosa: { about: ["glucosamine", "curcumin"], mentions: ["nsf"] },

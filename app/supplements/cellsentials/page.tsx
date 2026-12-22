@@ -21,7 +21,7 @@ const sources = [
   labelSource("cellsentials"),
   NSF_LISTING,
   USANA_CELLSENTIALS_CONSUMERLAB,
-  odsSheet("Niacin", "Niacin", "Used for the niacin upper limit, its basis in skin flushing, how niacinamide differs, adult RDAs, and U.S. intakes from food. RDAs, U.S. intake data, and food sources re-read September 24, 2026."),
+  odsSheet("Niacin", "Niacin", "Used for the niacin upper limit, its basis in skin flushing, how niacinamide differs, adult RDAs, and U.S. intakes from food."),
   odsSheet("Vitamin B6", "VitaminB6", "Used for the U.S. upper limit and the lower 2023 European limit."),
   odsSheet("Vitamin A and Carotenoids", "VitaminA", "Used for which vitamin A counts toward the upper limit and the pregnancy caution."),
   odsSheet("Vitamin K", "VitaminK", "Used for the warfarin interaction."),
@@ -40,9 +40,9 @@ export default function CellSentialsPage() {
       sources={sources}
       lede={
         <>
-          CellSentials is two products taken together, Vita Antioxidant and
-          Core Minerals, and the label says to take two tablets of each twice
-          a day, so a day is double the amounts per serving.
+          CellSentials is two products taken together, Vita Antioxidant and Core
+          Minerals. The label says to take two tablets of each twice a day, so a
+          day is double the amounts per serving.
           <Citation source={1} /> At that amount it provides 40 mg of niacin,
           5 mg above the adult upper limit for niacin from supplements. No
           other nutrient on the label passes its upper limit on its own.
@@ -117,10 +117,11 @@ export default function CellSentialsPage() {
       testing={
         <>
           <p>
-            Yes. Both halves are certified to NSF/ANSI 173: NSF&apos;s official listing for
-            USANA&apos;s Salt Lake City facility names CellSentials
-            Vita-Antioxidant and CellSentials Core Minerals under NSF/ANSI 173,
-            each with a recommended daily serving of 4 tablets.
+            Yes. Both halves are certified to NSF/ANSI 173, the dietary
+            supplement standard. NSF&apos;s official listing for USANA&apos;s
+            Salt Lake City facility names CellSentials Vita-Antioxidant and
+            CellSentials Core Minerals, each with a recommended daily serving of
+            4 tablets.
             <Citation source={2} /> USANA also announced in March 2026 that
             CellSentials earned the ConsumerLab.com Seal of Approval after
             testing for potency, purity, and label accuracy. That is the
@@ -151,8 +152,8 @@ export default function CellSentialsPage() {
             pregnant not to take high doses of vitamin A supplements, above
             3,000 µg RAE a day, and says to use the preformed share of a mixed
             label when comparing with that limit. CellSentials provides 3,608
-            µg RAE of vitamin A a day, of which 1,032 µg is preformed, under
-            that 3,000 µg.
+            µg RAE of vitamin A a day, of which 1,032 µg is preformed. The
+            preformed share is under that level.
             <Citation source={6} />
           </li>
           <li>
@@ -186,7 +187,7 @@ export default function CellSentialsPage() {
           </li>
         </>
       }
-      relatedGuides={["supplement-evidence-and-safety", "reading-food-labels"]}
+      relatedGuides={["supplements-and-medicines", "supplement-evidence-and-safety", "reading-food-labels"]}
     />
   );
 }

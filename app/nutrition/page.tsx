@@ -85,8 +85,8 @@ export default function NutritionPage() {
             <div>
               <h3>Begin with the meal</h3>
               <p>
-                Start with familiar food and a flexible framework, not a score
-                or a perfect plate.
+                Start with familiar food and a flexible approach, not a score or
+                a perfect plate.
               </p>
             </div>
           </li>
@@ -95,8 +95,8 @@ export default function NutritionPage() {
             <div>
               <h3>Learn the reference systems</h3>
               <p>
-                Keep nutrients, label values, population guidance, and personal
-                needs from collapsing into one number.
+                See how nutrients, label values, population guidance, and
+                personal needs differ, so they don&apos;t blur into one number.
               </p>
             </div>
           </li>
@@ -105,9 +105,9 @@ export default function NutritionPage() {
             <div>
               <h3>Evaluate bigger claims</h3>
               <p>
-                Bring the same source, scope, and safety questions to hydration
-                advice, supplement marketing, and products that combine several
-                jobs in one serving.
+                Ask the same questions about sources, limits, and safety when
+                you read hydration advice, supplement marketing, or the label of
+                a product that does several jobs in one serving.
               </p>
             </div>
           </li>
@@ -121,9 +121,10 @@ export default function NutritionPage() {
         </div>
         <div>
           <p>
-            Every material health claim must map to a source we actually read.
-            We keep interpretation separate, state meaningful limits, and do
-            not change a review date without substantive work.
+            Every material health claim has to trace back to a source we
+            actually read. We keep our interpretation separate, state the limits
+            that matter, and do not change a review date without substantive
+            work behind it.
           </p>
           <Link className="standards-link" href="/standards">
             Read our standards <span aria-hidden="true">→</span>

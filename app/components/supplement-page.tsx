@@ -4,6 +4,7 @@ import { dailyTableRows, DailyAmountsTable } from "./daily-amounts-table";
 import { Citation } from "./citation";
 import { GuideContents } from "./guide-contents";
 import { JsonLd } from "./json-ld";
+import { LastUpdated } from "./last-updated";
 import { SourceList, type Source } from "./source-list";
 import { FDA_QUESTIONS, UL_DEFINITION } from "../lib/supplement-sources";
 import { SupplementFactsTable } from "./supplement-facts-table";
@@ -90,7 +91,7 @@ export function SupplementPage({
   const label: ProductLabel = PRODUCT_LABELS[product.key];
   const images = USANA_PRODUCT_IMAGES[product.key];
   const limitSources = dailyTableRows(product.key).flatMap(({ limit }) =>
-    limit ? [{ ...limit.source, note: "Used for the adult Tolerable Upper Intake Level and what it counts. Read September 23, 2026." }] : [],
+    limit ? [{ ...limit.source, note: "Used for the adult Tolerable Upper Intake Level and what it counts." }] : [],
   );
   // Sources are numbered by first appearance, top to bottom. Page citations
   // index `sources`; the layout's own citations (label, limits table, FDA)
@@ -153,18 +154,12 @@ export function SupplementPage({
           <p className="guide-dek">{renumber(lede)}</p>
           <div className="guide-meta" role="group" aria-label="Page details">
             <p>Prepared by <strong>Joy Health</strong></p>
-            <p>
-              <time dateTime={product.datePublished}>
-                {`Published ${formatEditorialDate(product.datePublished)}`}
-              </time>
-            </p>
+            <LastUpdated page={product} />
             <p>
               Label checked{" "}
-              <strong>
-                <time dateTime={LABEL_TRANSCRIBED_ON}>
-                  {formatEditorialDate(LABEL_TRANSCRIBED_ON)}
-                </time>
-              </strong>
+              <time dateTime={LABEL_TRANSCRIBED_ON}>
+                {formatEditorialDate(LABEL_TRANSCRIBED_ON)}
+              </time>
             </p>
           </div>
         </header>
@@ -210,13 +205,13 @@ export function SupplementPage({
             <p>
               {label.labelSource ? (
                 <>
-                  Joy Health transcribed every row below and checked it against
+                  We transcribed every row below and checked it against
                   the U.S. label USANA publishes.
                   <Citation source={citeFor(label.labelSource.url)} />
                 </>
               ) : (
                 <>
-                  Joy Health transcribed every row below from the package photo.
+                  We transcribed every row below from the package photo.
                   USANA had not published this label online when we checked.
                 </>
               )}{" "}
@@ -304,10 +299,7 @@ export function SupplementPage({
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              Every source was first read on September 23, 2026; where a note
-              says a part was re-read, that part was read again on the date
-              given. Manufacturer
-              documents are records of what the label says, not independent
+              Manufacturer documents are records of what the label says, not independent
               evidence that a product works.
             </p>
             <SourceList sources={allSources} />

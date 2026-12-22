@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LastUpdated } from "../components/last-updated";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { formatEditorialDate, PUBLICATIONS } from "../lib/publications";
@@ -101,9 +102,9 @@ const OVERLAP_ROWS = overlapMatrixRows();
 const LIMIT_SOURCES = Object.values(UPPER_LIMITS).map(({ source }) => source);
 const OVERLAP_NOTES: Readonly<Record<string, string>> = {
   "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/":
-    "Used for the supplemental magnesium upper limit and what it counts. Read September 23, 2026.",
+    "Used for the supplemental magnesium upper limit and what it counts.",
   "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/":
-    "Used for the niacin upper limit and its basis in skin flushing. Read September 23, 2026.",
+    "Used for the niacin upper limit and its basis in skin flushing.",
 };
 const overlapSources = [
   UL_DEFINITION,
@@ -116,20 +117,20 @@ const overlapSources = [
     ...source,
     note:
       OVERLAP_NOTES[source.url] ??
-      "Used for the adult upper limit and what it counts. Read September 23, 2026.",
+      "Used for the adult upper limit and what it counts.",
   })),
 ].filter((source, index, list) => list.findIndex(({ url }) => url === source.url) === index);
 
 const CLEAR_PROTEIN_DRINK_LISTING = {
   title: "Buy Nutritionals, USANA Clear Protein Drink listing",
   url: "https://www.buynutritionals.com/usana-clear-protein-drink",
-  note: "Authorized independent distributor listing used for the current flavor, package quantity, protein amount, calories, sugar claim, and noncarbonated ready-to-drink format. Read August 30, 2026.",
+  note: "Authorized independent distributor listing used for the current flavor, package quantity, protein amount, calories, sugar claim, and noncarbonated ready-to-drink format.",
 } as const;
 
 const FDA_SUPPLEMENT_QA = {
   title: "U.S. Food and Drug Administration, Questions and Answers on Dietary Supplements",
   url: "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements",
-  note: "Regulatory context for manufacturing practices, premarket approval, labeling, and consumer safety. Read August 30, 2026.",
+  note: "Regulatory context for manufacturing practices, premarket approval, labeling, and consumer safety.",
 } as const;
 
 /** Sources cited after the overlap table, in order of appearance; uncited last. */
@@ -139,7 +140,7 @@ const laterSources = [
   {
     title: "NSF/ANSI 173-2025, Dietary Supplements",
     url: "https://standards.nsf.org/discussion/nsfansi-173-2025-dietary-supplements-uploaded",
-    note: "Official standards-development record describing the standard's scope and evaluation criteria. Read August 29, 2026.",
+    note: "Official standards-development record describing the standard's scope and evaluation criteria.",
   },
 ] as const;
 const FIRST_LATER_SOURCE = FIRST_OVERLAP_SOURCE + overlapSources.length;
@@ -148,7 +149,7 @@ const FIRST_LATER_SOURCE = FIRST_OVERLAP_SOURCE + overlapSources.length;
 const stackOnlySources = STACK_NUTRIENTS.map(({ sourceUrl }) => LIMIT_SOURCES.find((source) => source.url === sourceUrl)!)
   .filter((source, index, list) => list.findIndex(({ url }) => url === source.url) === index)
   .filter(({ url }) => !overlapSources.some((listed) => listed.url === url))
-  .map((source) => ({ ...source, note: "Used for the adult upper limit and what it counts in the stack builder. Read September 23, 2026." }));
+  .map((source) => ({ ...source, note: "Used for the adult upper limit and what it counts in the stack builder." }));
 const FIRST_STACK_ONLY_SOURCE = FIRST_LATER_SOURCE + laterSources.length;
 
 /** Source number for every upper limit the stack builder can show. */
@@ -199,9 +200,10 @@ export default function UsanaPage() {
               </h1>
               <p>
                 Compare CellSentials, HealthPak, and six focused formulas by
-                their Supplement Facts labels, see which third-party testing
-                claims are independently verified, and keep the ingredient
-                overlap and limits in view before you choose.
+                their Supplement Facts labels. See which third-party testing
+                claims are independently verified, where the ingredients
+                overlap, and which daily amounts go above an upper limit before
+                you choose.
               </p>
               <div className="usana-hero-actions">
                 <a
@@ -223,6 +225,7 @@ export default function UsanaPage() {
                 open an independent USANA representative&apos;s store, and
                 that representative may earn a commission.
               </p>
+              <LastUpdated page={usana} className="usana-hero-affiliate-note" />
             </div>
 
             <ProductShelf
@@ -236,8 +239,8 @@ export default function UsanaPage() {
             <div>
               <dt>67%</dt>
               <dd>
-                of product sales tied to products whose manufacturing,
-                production, and quality control USANA reports operating in-house
+                of product sales come from products whose manufacturing,
+                production, and quality control USANA reports running in-house
                 <a className="citation" href="#usana-source-1" aria-label="Source 1">
                   [1]
                 </a>
@@ -297,8 +300,8 @@ export default function UsanaPage() {
 
           <div className="usana-product-conversion">
             <p>
-              Start with the current label and avoid paying twice for
-              overlapping ingredients.
+              Start with the current label, so you don&apos;t pay twice for the
+              same ingredients.
             </p>
             <a href={STORE_LINK_PATH} rel={STORE_LINK_REL}>
               See prices and current formulas <span aria-hidden="true">↗</span>
@@ -330,9 +333,7 @@ export default function UsanaPage() {
           />
           <StackFindings alone={STACK_FINDINGS.alone} combined={STACK_FINDINGS.combined} cite={overlapCite} />
           <p className="usana-stack-source">
-            Joy Health arithmetic from the label transcriptions checked{" "}
-            <time dateTime={LABEL_TRANSCRIBED_ON}>{formatEditorialDate(LABEL_TRANSCRIBED_ON)}</time>,
-            at each label&apos;s directions unless you change the servings. The
+            This is our own arithmetic from the product labels. It uses each label&apos;s directions unless you change the servings. The
             same numbers are in the <a href="#label-data">label data</a>.
             General education, not medical advice.
           </p>
@@ -352,13 +353,15 @@ export default function UsanaPage() {
           </header>
           <LabelOverlapMatrix cite={overlapCite} />
           <p className="usana-overlap-note">
-            Food changes the picture differently for magnesium and niacin, the
-            two nutrients that a product here goes above on its own. Most
-            U.S. adults already get more niacin from food than recommended,
-            while many get less magnesium than recommended, and neither upper
-            limit counts what food provides.
+            Magnesium and niacin are the two nutrients that a product here takes
+            above the upper limit on its own, and food changes the picture
+            differently for each. Most U.S. adults already get more niacin from
+            food than recommended, while many get less magnesium than
+            recommended. Neither upper limit counts what food provides.
             {overlapCite("https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/")}
-            {overlapCite("https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/")}{" "}
+            {overlapCite("https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/")}
+          </p>
+          <p className="usana-overlap-note">
             Combinations add up even below the label directions: one serving
             each of CellSentials and MagneCal D comes to{" "}
             {formatStackAmount(ONE_SERVING_MAGNESIUM.total)} mg of supplemental
@@ -398,8 +401,9 @@ export default function UsanaPage() {
             <h2 id="quality-title">Is USANA third-party tested?</h2>
             <p>
               NSF&apos;s official listing names 11 finished products. That is
-              individual product evidence, rather than a brand-wide conclusion. Manufacturing
-              control and company investment answer different quality questions.
+              individual product evidence, rather than a brand-wide conclusion.
+              In-house manufacturing and company investment are separate
+              questions.
             </p>
           </header>
 
@@ -410,8 +414,7 @@ export default function UsanaPage() {
               <p>
                 USANA says it conducts manufacturing, production, and quality
                 control for roughly two-thirds of its nutritional products at
-                its Salt Lake City facility. Keeping those operations in-house
-                can make process ownership and corrective action more direct.
+                its Salt Lake City facility.
                 <a className="citation" href="#usana-source-1" aria-label="Source 1">
                   [1]
                 </a>
@@ -419,8 +422,8 @@ export default function UsanaPage() {
               <p className="usana-interpretation">
                 <strong>Joy Health interpretation:</strong> In-house control can
                 make accountability for production and corrective action more
-                direct. It does not prove that every product is superior or
-                appropriate for every person.
+                direct. It does not prove that every product is better, or right
+                for every person.
               </p>
             </article>
 
@@ -440,9 +443,9 @@ export default function UsanaPage() {
                 </a>
               </p>
               <p className="usana-interpretation">
-                <strong>Joy Health interpretation:</strong> A listing applies to
-                the named products and certification scope. It should not be
-                generalized to every item in the catalog.
+                <strong>Joy Health interpretation:</strong> A listing covers the
+                products it names and the scope of that certification. It does
+                not extend to everything in the catalog.
               </p>
             </article>
 
@@ -450,17 +453,17 @@ export default function UsanaPage() {
               <span aria-hidden="true">03</span>
               <h3>Quality systems investment</h3>
               <p>
-                USANA reports that every employee required to receive current
-                good manufacturing practices training was current in 2025. The
-                same report states that 15 new products launched that year.
+                USANA reports that every employee required to train in current
+                good manufacturing practices was up to date in 2025. The same
+                report says 15 new products launched that year.
                 <a className="citation" href="#usana-source-3" aria-label="Source 3">
                   [3]
                 </a>
               </p>
               <p className="usana-interpretation">
-                <strong>Joy Health interpretation:</strong> Training and launches
-                indicate organizational activity. The figures are
-                company-reported and do not establish a clinical outcome.
+                <strong>Joy Health interpretation:</strong> These are the
+                company&apos;s own figures about training and launches. They do
+                not establish a clinical outcome.
               </p>
             </article>
           </div>
@@ -479,11 +482,12 @@ export default function UsanaPage() {
             </div>
             <div className="usana-innovation-copy">
               <p>
-                USANA&apos;s 2025 reporting describes research spanning human
+                USANA&apos;s 2025 reporting describes research in human
                 nutrition, cellular biology, biochemistry, genetics, the
                 microbiome, natural-product chemistry, and clinical research.
-                Its stated work includes new products, reformulations, and
-                adaptations for different regulatory markets.
+                The company says that work includes new products,
+                reformulations, and versions adapted to the rules in different
+                markets.
                 <a className="citation" href="#usana-source-1" aria-label="Source 1">
                   [1]
                 </a>
@@ -492,18 +496,19 @@ export default function UsanaPage() {
                 <p className="eyebrow">2025 formulation update</p>
                 <h3>CellSentials was reformulated in 2025.</h3>
                 <p>
-                  A company announcement records the addition of PQQ to the
-                  InCelligence Complex and the launch of Core Aminos and
-                  Circulate+ alongside other portfolio updates.
+                  A company announcement says PQQ was added to the InCelligence
+                  Complex. It also covers the launch of Core Aminos and
+                  Circulate+, along with other product updates.
                   <a className="citation" href="#usana-source-10" aria-label="Source 10">
                     [10]
                   </a>
                 </p>
               </div>
               <p className="usana-interpretation">
-                The announcement confirms a new version of CellSentials. It does not prove
-                the newer version improves health outcomes; that question depends on the
-                ingredient, amount, and evidence for the intended use.
+                The announcement confirms a new version of CellSentials. It does
+                not prove that the newer version improves health outcomes. That
+                depends on the ingredient, the amount, and the evidence for the
+                use you have in mind.
               </p>
 
               <div className="usana-innovation-timeline" aria-label="Recent USANA product development">
@@ -522,9 +527,9 @@ export default function UsanaPage() {
                   <span>02 · New format</span>
                   <h3>Clear Protein + Creatine Mix puts protein, creatine, and electrolytes in one glass.</h3>
                   <p>
-                    The August 2026 launch combines 10 grams of clear whey
-                    protein, 5 grams of creatine monohydrate, and more than 600
-                    milligrams of electrolytes per serving.
+                    The August 2026 launch combines 10 g of clear whey protein,
+                    5 g of creatine monohydrate, and more than 600 mg of
+                    electrolytes per serving.
                     <a className="citation" href="#usana-source-9" aria-label="Source 9">[9]</a>
                   </p>
                 </article>
@@ -532,7 +537,7 @@ export default function UsanaPage() {
                   <span>03 · Ready to drink</span>
                   <h3>Clear Protein Drink is ready-to-drink clear whey.</h3>
                   <p>
-                    Each piña colada can contains 22 grams of clear whey protein
+                    Each piña colada can contains 22 g of clear whey protein
                     isolate, zero sugar, and 90 calories. It is noncarbonated and
                     sold in 12-packs.
                     {laterCite(CLEAR_PROTEIN_DRINK_LISTING.url)}
@@ -543,9 +548,8 @@ export default function UsanaPage() {
               <div className="usana-innovation-conversion">
                 <p>
                   The button opens an independent USANA representative&apos;s
-                  store on the manufacturer&apos;s site. Check the
-                  serving size, Supplement Facts, and specific ingredients before
-                  choosing.
+                  store on the manufacturer&apos;s site. Check the serving size,
+                  the Supplement Facts, and the ingredients before you choose.
                 </p>
                 <a href={STORE_LINK_PATH} rel={STORE_LINK_REL}>
                   See what is available now <span aria-hidden="true">↗</span>
@@ -564,9 +568,9 @@ export default function UsanaPage() {
             <p>
               FDA requires dietary-supplement manufacturers to follow current
               good manufacturing practices, but it does not approve dietary
-              supplements before marketing. FDA also advises discussing
-              supplement use with a doctor, pharmacist, or other health
-              professional because products can interact with medicines or
+              supplements before marketing. FDA also advises talking with a
+              doctor, pharmacist, or other health professional about
+              supplements, because they can interact with medicines or with
               other supplements.
               {laterCite(FDA_SUPPLEMENT_QA.url)}
             </p>
@@ -577,18 +581,19 @@ export default function UsanaPage() {
                   <div className="usana-limit-detail">
                     <p>
                       <strong>Start online:</strong> confirm the product name,
-                      country or market, serving size, active amounts, other
-                      ingredients, allergens, directions, and warnings on the
-                      current product page.
+                      the country or market, the serving size, the active
+                      amounts, the other ingredients, the allergens, the
+                      directions, and the warnings on the current product page.
                     </p>
                     <p>
-                      <strong>Check again in hand:</strong> compare those details
-                      with the package that arrives. Formulas and package sizes
-                      can change, and labels can differ between markets.
+                      <strong>Check again in hand:</strong> compare those
+                      details with the package that arrives. Formulas and
+                      package sizes can change, and labels can differ between
+                      markets.
                     </p>
                     <p className="usana-limit-result">
-                      This verifies which formula you are evaluating. It does not
-                      establish that the formula works for a particular purpose.
+                      This tells you which formula you are looking at. It does
+                      not show that the formula works for a particular purpose.
                     </p>
                   </div>
                 </details>
@@ -600,16 +605,18 @@ export default function UsanaPage() {
                   </summary>
                   <div className="usana-limit-detail">
                     <p>
-                      <strong>Write down the comparison:</strong> exact ingredient,
-                      chemical form when relevant, daily amount, study population,
-                      duration, and measured outcome. A shared ingredient name is
-                      not enough when the amount or intended use differs.
+                      <strong>Write down the comparison:</strong> note the exact
+                      ingredient, its chemical form when that matters, the daily
+                      amount, who was studied, for how long, and what was
+                      measured. A shared ingredient name is not enough when the
+                      amount or the intended use differs.
                     </p>
                     <p>
-                      <strong>Prefer the closest match:</strong> give more weight to
-                      evidence that resembles the product and purpose you are
-                      assessing. Treat company announcements as formula records,
-                      not independent efficacy evidence.
+                      <strong>Prefer the closest match:</strong> give more
+                      weight to research that resembles the product and purpose
+                      you have in mind. Company announcements tell you what is
+                      in a formula. They are not independent evidence that it
+                      works.
                     </p>
                     <p className="usana-limit-result">
                       <Link href="/nutrition/supplement-evidence-and-safety">
@@ -627,20 +634,21 @@ export default function UsanaPage() {
                   </summary>
                   <div className="usana-limit-detail">
                     <p>
-                      <strong>Prepare one complete list:</strong> include medicines,
-                      supplements, amounts, timing, allergies, and relevant health
-                      conditions. Bring the list and the current product label to
-                      a doctor or pharmacist before adding the product.
+                      <strong>Prepare one complete list:</strong> include your
+                      medicines and supplements, with amounts and timing, plus
+                      any allergies and relevant health conditions. Bring the
+                      list and the current product label to a doctor or
+                      pharmacist before you add the product.
                     </p>
                     <p>
-                      <strong>Ask about the formula:</strong> brand reputation and
-                      manufacturing controls do not answer questions about
-                      interactions, ingredient overlap, or whether the product is
-                      appropriate for one person.
+                      <strong>Ask about the formula:</strong> a brand&apos;s
+                      reputation and manufacturing controls do not answer
+                      questions about interactions, ingredient overlap, or
+                      whether the product is right for you.
                     </p>
                     <p className="usana-limit-result">
-                      The FDA recommends discussing supplement use with a health
-                      professional because medicines and supplements can interact.
+                      FDA recommends discussing supplements with a health
+                      professional because they can interact with medicines.
                       {laterCite(FDA_SUPPLEMENT_QA.url)}
                     </p>
                   </div>
@@ -656,14 +664,6 @@ export default function UsanaPage() {
           <header>
             <p className="eyebrow">Sources</p>
             <h2 id="usana-sources-title">Sources we read.</h2>
-            <p>
-              Updated <time dateTime={usana.dateModified}>
-                {formatEditorialDate(usana.dateModified)}
-              </time> to add the stack builder and what the labels add up to,
-              after the September 24, 2026 update that rechecked NSF&apos;s
-              official listing and added the label overlap table. Other source
-              read dates are stated below.
-            </p>
           </header>
           <ol className="source-list usana-source-list">
             <li id="usana-source-1">
@@ -672,8 +672,7 @@ export default function UsanaPage() {
               </a>
               <p>
                 Company-reported manufacturing share, R&amp;D scope, scientific
-                disciplines, and product-development approach. Read August 29
-                and re-read August 31, 2026.
+                disciplines, and product-development approach.
               </p>
             </li>
             <li id="usana-source-2">
@@ -683,10 +682,9 @@ export default function UsanaPage() {
               <p>
                 Independent listing record naming the facility, certification
                 standard, finished products, and each product&apos;s recommended
-                daily serving. Read August 29 and August 31, 2026, when it named
-                12 finished products, and re-read September 23, 2026, when it
-                named 11; the counts on this page were corrected in the September 24,
-                2026 update.
+                daily serving. It named 12 finished products in August 2026 and
+                11 when we rechecked it on September 23, 2026, so we corrected
+                the counts on this page.
               </p>
             </li>
             <li id="usana-source-3">
@@ -695,7 +693,7 @@ export default function UsanaPage() {
               </a>
               <p>
                 Company-reported R&amp;D investment, product launches, and GMP
-                training completion. Read August 29, 2026.
+                training completion.
               </p>
             </li>
             <li id="usana-source-4">
@@ -705,7 +703,6 @@ export default function UsanaPage() {
               <p>
                 Current company filing used for product-line mix,
                 Essentials/CellSentials sales context, and company reporting.
-                Read August 29, 2026.
               </p>
             </li>
             <li id="usana-source-5">
@@ -715,7 +712,7 @@ export default function UsanaPage() {
               <p>
                 Company announcement describing the reported testing scope and
                 current formulation. ConsumerLab&apos;s underlying report was not
-                available in the source reviewed here. Read August 29, 2026.
+                available in the source reviewed here.
               </p>
             </li>
             <li id="usana-source-6">
@@ -725,8 +722,7 @@ export default function UsanaPage() {
               <p>
                 USANA-owned product reference used for the catalog roles and
                 ingredient summaries for HealthPak, Procosa, and BiOmega. It is
-                product information, not independent efficacy evidence. Read
-                August 29, 2026.
+                product information, not independent efficacy evidence.
               </p>
             </li>
             <li id="usana-source-7">
@@ -736,7 +732,6 @@ export default function UsanaPage() {
               <p>
                 Company announcement describing ingredients and the reported
                 purity, potency, label-accuracy, and disintegration checks.
-                Read August 29, 2026.
               </p>
             </li>
             <li id="usana-source-8">
@@ -745,8 +740,7 @@ export default function UsanaPage() {
               </a>
               <p>
                 Product label used for active ingredients, other ingredients,
-                allergens, and the absence of established Daily Values. Read
-                August 29, 2026.
+                allergens, and the absence of established Daily Values.
               </p>
             </li>
             <li id="usana-source-9">
@@ -756,7 +750,7 @@ export default function UsanaPage() {
               <p>
                 Company announcement used for the launch date, format, serving
                 amounts, flavors, and manufacturing statement. It is not
-                comparative clinical evidence. Read August 30, 2026.
+                comparative clinical evidence.
               </p>
             </li>
             <li id="usana-source-10">
@@ -766,7 +760,7 @@ export default function UsanaPage() {
               <p>
                 Company announcement used for the Core Aminos format and
                 ingredients, plus named formulation changes and launches. It is
-                not independent efficacy evidence. Read August 30, 2026.
+                not independent efficacy evidence.
               </p>
             </li>
             {overlapSources.map((source, index) => (

@@ -67,7 +67,24 @@ const GUIDE_PUBLICATIONS = [
   ["/nutrition/supplement-evidence-and-safety", "2026-08-28"],
   ["/nutrition/electrolyte-drinks", "2026-08-29"],
   ["/nutrition/creatine", "2026-09-24"],
+  ["/nutrition/protein-for-older-adults", "2026-12-21"],
+  ["/nutrition/supplements-and-medicines", "2026-12-21"],
 ];
+
+// Pages whose facts or sources changed after publication. Rewording is not a change.
+const CONTENT_UPDATES = new Map([
+  ["/nutrition/building-balanced-meals", "2026-09-29"],
+  ["/nutrition/protein-and-fiber", "2026-09-29"],
+  ["/nutrition/reading-food-labels", "2026-09-29"],
+  ["/nutrition/carbohydrates-and-fats", "2026-09-29"],
+  ["/nutrition/electrolyte-drinks", "2026-09-29"],
+  ["/nutrition/creatine", "2026-09-29"],
+  ["/supplements/cellsentials", "2026-09-29"],
+  ["/supplements/healthpak", "2026-09-29"],
+  ["/supplements/biomega", "2026-09-29"],
+  ["/supplements/magnecal-d", "2026-09-29"],
+  ["/supplements/core-aminos", "2026-12-21"],
+]);
 
 const SUPPLEMENT_PAGES = [
   "/supplements/cellsentials",
@@ -360,7 +377,7 @@ test("publishes a source-linked USANA testing, quality, and manufacturing page",
   }
   assert.match(html, /Clear Protein \+ Creatine Mix/i);
   assert.match(html, /Clear Protein Drink is ready-to-drink clear whey\./i);
-  assert.match(html, /Each piña colada can contains 22 grams of clear whey protein/i);
+  assert.match(html, /Each piña colada can contains 22 g of clear whey protein/i);
   assert.match(html, /https:\/\/www\.buynutritionals\.com\/usana-clear-protein-drink/i);
   assert.doesNotMatch(html, /Protein Pop|Rise Wellness/i);
   assert.match(
@@ -387,7 +404,7 @@ test("publishes a source-linked USANA testing, quality, and manufacturing page",
     html,
     /Keep personal safety and medication questions separate from brand quality\.[\s\S]*Prepare one complete list/i,
   );
-  assert.match(html, /Updated[\s\S]*August 31, 2026/i);
+  assert.match(html, /named 12 finished products in August 2026 and 11[\s\S]*September 23, 2026[\s\S]*corrected the counts/i);
   assert.match(html, /https:\/\/ir\.usana\.com\/company-information/i);
   assert.match(html, /https:\/\/info\.nsf\.org\/Certified\/Dietary\/Listings\.asp/i);
   assert.match(html, /https:\/\/ir\.usana\.com\/sustainability/i);
@@ -556,18 +573,18 @@ test("publishes a source-traced protein-and-fiber guide with separate reference 
     /<h1[^>]*>Protein and fiber: sources and recommended amounts<\/h1>/i,
   );
   assert.match(html, /Prepared by[\s\S]*Joy Health/i);
-  assert.match(html, /Published August 28, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>September 29, 2026<\/time>/i);
   assert.match(html, /Which foods contribute protein, fiber, or both\?/i);
   assert.match(html, /How much protein and fiber is recommended\? RDA, AI, and Daily Value/i);
   assert.match(html, /How to use protein and fiber numbers on food labels/i);
   assert.match(html, /What these protein and fiber numbers do not tell you/i);
   assert.match(html, /Sources we read/i);
   assert.match(html, /Medical information notice/i);
-  assert.match(html, /0\.8 grams per kilogram/i);
-  assert.match(html, /1\.2 to 1\.6 grams per kilogram/i);
-  assert.match(html, /50 grams for nutrition labeling/i);
-  assert.match(html, /14 grams per 1,000 kilocalories/i);
-  assert.match(html, /28 grams for nutrition labeling/i);
+  assert.match(html, /Recommended[\s\S]*Dietary Allowance[\s\S]*0\.8 g per kilogram/i);
+  assert.match(html, /1\.2 to 1\.6 g per kilogram/i);
+  assert.match(html, /Daily Value for protein is 50 g\.[\s\S]*labeling reference/i);
+  assert.match(html, /14 g per 1,000 calories/i);
+  assert.match(html, /Daily Value for dietary fiber is 28 g\.[\s\S]*labeling figure/i);
   assert.match(html, /RDA, an AI, an FDA Daily Value, or[\s\S]*federal policy goal/i);
   assert.match(html, /href="\/nutrition\/reading-food-labels"/i);
   assert.match(
@@ -582,7 +599,7 @@ test("publishes a source-traced protein-and-fiber guide with separate reference 
     html,
     /https:\/\/www\.fda\.gov\/food\/nutrition-food-labeling-and-critical-foods\/questions-and-answers-dietary-fiber/i,
   );
-  assert.match(html, /https:\/\/cdn\.realfood\.gov\/DGA\.pdf/i);
+  assert.match(html, /https:\/\/www\.realfood\.gov\/documents\/DGA\.pdf/i);
   assert.doesNotMatch(html, /—/);
 
   const jsonLdMatch = html.match(
@@ -600,7 +617,7 @@ test("publishes a source-traced protein-and-fiber guide with separate reference 
     "https://joyhealth.cc/nutrition/protein-and-fiber",
   );
   assert.equal(jsonLd.datePublished, "2026-08-28");
-  assert.equal(jsonLd.dateModified, undefined);
+  assert.equal(jsonLd.dateModified, "2026-09-29");
   assert.equal(jsonLd.image, undefined);
 });
 
@@ -631,7 +648,7 @@ test("publishes a source-traced balanced-meals guide with matching Article data"
     /<h1[^>]*>How to build a balanced meal without rigid rules<\/h1>/i,
   );
   assert.match(html, /Prepared by[\s\S]*Joy Health/i);
-  assert.match(html, /Published August 28, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>September 29, 2026<\/time>/i);
   assert.match(html, /What makes a balanced meal\?/i);
   assert.match(html, /What the Dietary Guidelines and evidence can tell us/i);
   assert.match(html, /How to build a balanced meal in four steps/i);
@@ -641,7 +658,7 @@ test("publishes a source-traced balanced-meals guide with matching Article data"
   assert.match(html, /Mixed dishes count/i);
   assert.match(html, /not personalized portions/i);
   assert.match(html, /current policy,[\s\S]*earlier advisory scientific report/i);
-  assert.match(html, /https:\/\/cdn\.realfood\.gov\/DGA\.pdf/i);
+  assert.match(html, /https:\/\/www\.realfood\.gov\/documents\/DGA\.pdf/i);
   assert.match(
     html,
     /https:\/\/www\.dietaryguidelines\.gov\/sites\/default\/files\/2024-12\/Part%20D_Ch%202_Dietary%20Patterns_FINAL_508\.pdf/i,
@@ -667,7 +684,7 @@ test("publishes a source-traced balanced-meals guide with matching Article data"
     "https://joyhealth.cc/nutrition/building-balanced-meals",
   );
   assert.equal(jsonLd.datePublished, "2026-08-28");
-  assert.equal(jsonLd.dateModified, undefined);
+  assert.equal(jsonLd.dateModified, "2026-09-29");
   assert.equal(jsonLd.image, undefined);
 });
 
@@ -706,7 +723,7 @@ test("publishes a source-traced food-label guide with matching Article data", as
     /<h1[^>]*>How to read a Nutrition Facts label<\/h1>/i,
   );
   assert.match(html, /Prepared by[\s\S]*Joy Health/i);
-  assert.match(html, /Published August 28, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>September 29, 2026<\/time>/i);
   assert.match(html, /Start with serving size, then use the 5% and 20% Daily Value rule/i);
   assert.match(html, /What each part of the Nutrition Facts label means/i);
   assert.match(html, /How to read a Nutrition Facts label in five steps/i);
@@ -750,7 +767,7 @@ test("publishes a source-traced food-label guide with matching Article data", as
     name: "Joy Health",
     url: "https://joyhealth.cc/",
   });
-  assert.equal(jsonLd.dateModified, undefined);
+  assert.equal(jsonLd.dateModified, "2026-09-29");
   assert.equal(jsonLd.image, undefined);
 });
 
@@ -763,14 +780,14 @@ test("publishes a source-traced carbohydrate-and-fat guide with replacement cont
   assert.match(html, /<link rel="canonical" href="https:\/\/joyhealth\.cc\/nutrition\/carbohydrates-and-fats"/i);
   assert.match(html, /<meta property="og:url" content="https:\/\/joyhealth\.cc\/nutrition\/carbohydrates-and-fats"/i);
   assert.doesNotMatch(html, /(?:property="og:image"|name="twitter:image")/i);
-  assert.match(html, /Published August 28, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>September 29, 2026<\/time>/i);
   assert.match(html, /What do carbohydrate and fat mean on a Nutrition Facts label\?/i);
   assert.match(html, /Types of carbohydrates and fats, and where they come from/i);
   assert.match(html, /How to compare carbohydrates and fats in real foods/i);
   assert.match(html, /What this guide does not decide about carbohydrates and fats/i);
   assert.match(html, /The replacement is part of the recommendation/i);
   assert.match(html, /https:\/\/www\.who\.int\/publications\/i\/item\/9789240073630/i);
-  assert.match(html, /https:\/\/cdn\.realfood\.gov\/DGA\.pdf/i);
+  assert.match(html, /https:\/\/www\.realfood\.gov\/documents\/DGA\.pdf/i);
   assert.doesNotMatch(html, /—/);
 
   const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
@@ -780,7 +797,7 @@ test("publishes a source-traced carbohydrate-and-fat guide with replacement cont
   assert.equal(jsonLd.headline, "Carbohydrates and fats: what the label terms mean");
   assert.equal(jsonLd.mainEntityOfPage, "https://joyhealth.cc/nutrition/carbohydrates-and-fats");
   assert.equal(jsonLd.datePublished, "2026-08-28");
-  assert.equal(jsonLd.dateModified, undefined);
+  assert.equal(jsonLd.dateModified, "2026-09-29");
   assert.equal(jsonLd.image, undefined);
 });
 
@@ -793,7 +810,7 @@ test("publishes a source-traced hydration guide that distinguishes total water",
   assert.match(html, /<link rel="canonical" href="https:\/\/joyhealth\.cc\/nutrition\/hydration"/i);
   assert.match(html, /<meta property="og:url" content="https:\/\/joyhealth\.cc\/nutrition\/hydration"/i);
   assert.doesNotMatch(html, /(?:property="og:image"|name="twitter:image")/i);
-  assert.match(html, /Published August 28, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>August 28, 2026<\/time>/i);
   assert.match(html, /How much water should you drink\? First define total water/i);
   assert.match(html, /How much water per day do the reference values say\?/i);
   assert.match(html, /How to use the daily water reference values/i);
@@ -826,7 +843,7 @@ test("publishes a source-traced supplement guide with separate evidence roles", 
   assert.match(html, /<link rel="canonical" href="https:\/\/joyhealth\.cc\/nutrition\/supplement-evidence-and-safety"/i);
   assert.match(html, /<meta property="og:url" content="https:\/\/joyhealth\.cc\/nutrition\/supplement-evidence-and-safety"/i);
   assert.doesNotMatch(html, /(?:property="og:image"|name="twitter:image")/i);
-  assert.match(html, /Published August 28, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>August 28, 2026<\/time>/i);
   assert.match(html, /Are dietary supplements FDA approved before they are sold\?/i);
   assert.match(html, /What a Supplement Facts label, a quality seal, and a study can each tell you/i);
   assert.match(html, /How to check a supplement&#x27;s evidence and safety in six steps/i);
@@ -864,7 +881,7 @@ test("publishes a source-traced electrolyte guide that separates the label from 
   assert.match(html, /<link rel="canonical" href="https:\/\/joyhealth\.cc\/nutrition\/electrolyte-drinks"/i);
   assert.match(html, /<meta property="og:url" content="https:\/\/joyhealth\.cc\/nutrition\/electrolyte-drinks"/i);
   assert.doesNotMatch(html, /(?:property="og:image"|name="twitter:image")/i);
-  assert.match(html, /Published August 29, 2026/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time[^>]*>September 29, 2026<\/time>/i);
   assert.match(html, /Electrolytes vs\. water: the context decides/i);
   assert.match(html, /What to compare on an electrolyte drink label/i);
   assert.match(html, /How to decide between water and an electrolyte drink/i);
@@ -889,7 +906,7 @@ test("publishes a source-traced electrolyte guide that separates the label from 
   assert.equal(jsonLd.headline, "Electrolytes vs. water: when do you need them?");
   assert.equal(jsonLd.mainEntityOfPage, "https://joyhealth.cc/nutrition/electrolyte-drinks");
   assert.equal(jsonLd.datePublished, "2026-08-29");
-  assert.equal(jsonLd.dateModified, undefined);
+  assert.equal(jsonLd.dateModified, "2026-09-29");
   assert.equal(jsonLd.image, undefined);
 });
 
@@ -905,6 +922,8 @@ test("matches article breadcrumb data to the visible site hierarchy", async () =
       "/nutrition/supplement-evidence-and-safety",
       "Supplement evidence and safety",
     ],
+    ["/nutrition/protein-for-older-adults", "Protein after 60"],
+    ["/nutrition/supplements-and-medicines", "Supplements and medicines"],
   ];
 
   for (const [path, pageName] of guides) {
@@ -975,13 +994,13 @@ test("publishes the exact unique public URL inventory with truthful dates", asyn
     entries.map(({ location, lastModified }) => [location, lastModified]),
   );
   assert.equal(byLocation.get("https://joyhealth.cc/usana"), "2026-10-14");
-  assert.equal(byLocation.get("https://joyhealth.cc/nutrition"), "2026-09-24");
+  assert.equal(byLocation.get("https://joyhealth.cc/nutrition"), "2026-12-21");
   for (const path of SUPPLEMENT_PAGES) {
-    assert.equal(byLocation.get(`https://joyhealth.cc${path}`), "2026-09-24", path);
+    assert.equal(byLocation.get(`https://joyhealth.cc${path}`), CONTENT_UPDATES.get(path) ?? "2026-09-24", path);
   }
 
   for (const [path, publishedDate] of GUIDE_PUBLICATIONS) {
-    assert.equal(byLocation.get(`https://joyhealth.cc${path}`), publishedDate);
+    assert.equal(byLocation.get(`https://joyhealth.cc${path}`), CONTENT_UPDATES.get(path) ?? publishedDate, path);
   }
 });
 
@@ -1027,10 +1046,6 @@ test("keeps guide canonical and publication-date surfaces aligned", async () => 
     );
     assert.match(
       html,
-      new RegExp(`<time datetime="${publishedDate}">`, "i"),
-    );
-    assert.match(
-      html,
       new RegExp(
         `<meta property="article:published_time" content="${publishedDate}"`,
         "i",
@@ -1051,7 +1066,39 @@ test("keeps guide canonical and publication-date surfaces aligned", async () => 
       name: "Joy Health",
       url: "https://joyhealth.cc/",
     });
-    assert.equal(sitemapDates.get(canonicalUrl), publishedDate);
+    assert.equal(sitemapDates.get(canonicalUrl), article.dateModified ?? publishedDate);
+  }
+});
+
+test("shows one true last-updated date per page instead of repeated read dates", async () => {
+  const sitemapEntries = parseSitemap(await (await render("/sitemap.xml")).text());
+  const paths = ["/usana", ...GUIDE_PUBLICATIONS.map(([path]) => path), ...SUPPLEMENT_PAGES];
+
+  for (const path of paths) {
+    const html = (await (await render(path)).text()).replace(/<!-- -->/g, "");
+    const shown = [...html.matchAll(/Last updated\s*<time datetime="(\d{4}-\d{2}-\d{2})">/gi)];
+    assert.equal(shown.length, 1, `expected one last-updated date on ${path}`);
+    const [, date] = shown[0];
+    assert.equal(
+      sitemapEntries.find(({ location }) => location === `https://joyhealth.cc${path}`)?.lastModified,
+      date,
+      `visible date and sitemap differ on ${path}`,
+    );
+
+    const page = jsonLdBlocks(html)
+      .flatMap((item) => item["@graph"] ?? [item])
+      .find((item) => item.datePublished || item.dateModified);
+    assert.equal(page.dateModified ?? page.datePublished, date, `structured data differs on ${path}`);
+    if (page.datePublished && page.dateModified) {
+      assert.ok(page.dateModified > page.datePublished, `updated before it was published: ${path}`);
+    }
+
+    const text = html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(
+      text,
+      /\b(?:re-)?read (?:on )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d/i,
+      `source notes repeat a read date on ${path}`,
+    );
   }
 });
 
@@ -1066,7 +1113,7 @@ test("keeps the USANA review date aligned with the sitemap", async () => {
   );
 
   assert.equal(pageResponse.status, 200);
-  assert.match(html, /Updated\s*<time datetime="2026-10-14">October 14, 2026<\/time>/i);
+  assert.match(html, /Last updated(?:<!-- -->|\s)*<time datetime="2026-10-14">October 14, 2026<\/time>/i);
   assert.equal(usanaEntry?.lastModified, "2026-10-14");
 });
 
@@ -1133,12 +1180,12 @@ test("answers the home goal picker in HTML, without client JavaScript", async ()
   assert.ok(picker, "goal picker fieldset");
   assert.match(picker, /<legend>I want to<\/legend>/);
   const radios = [...picker.matchAll(/<input type="radio" id="goal-([a-z-]+)" name="goal"([^>]*)\/>/g)];
-  assert.deepEqual(radios.map(([, id]) => id), ["eat-better", "workouts", "fill-gaps", "labels"]);
-  assert.deepEqual(radios.map(([, , rest]) => /checked/.test(rest)), [true, false, false, false]);
+  assert.deepEqual(radios.map(([, id]) => id), ["eat-better", "older-parent", "workouts", "fill-gaps", "labels"]);
+  assert.deepEqual(radios.map(([, , rest]) => /checked/.test(rest)), [true, false, false, false, false]);
 
   // Every answer is in the HTML; CSS chooses which one shows.
   const replies = [...html.matchAll(/<article class="goal-reply"[^>]*>([\s\S]*?)<\/article>/g)].map(([, body]) => body);
-  assert.equal(replies.length, 4);
+  assert.equal(replies.length, 5);
   for (const reply of replies) {
     assert.match(reply, /<h2 id="[a-z-]+-title">[^<]+\?<\/h2>/, "each answer is headed by a reader question");
     assert.match(reply, /href="\/nutrition\/[a-z-]+"/, "each answer links the guide behind it");
@@ -1598,7 +1645,7 @@ test("publishes a source-traced creatine guide with a product example", async ()
   assert.match(html, /<h1>Is creatine safe, and who benefits from it\?<\/h1>/);
   const article = jsonLdBlocks(html).find((item) => item["@type"] === "Article");
   assert.equal(article.datePublished, "2026-09-24");
-  assert.equal(article.dateModified, undefined);
+  assert.equal(article.dateModified, "2026-09-29");
   const sources = [...html.matchAll(/<li id="source-(\d+)">/g)].length;
   for (const [, number] of html.matchAll(/href="#source-(\d+)"/g)) assert.ok(Number(number) <= sources);
   assert.match(html, /EFSA Journal, 2024/);
@@ -1609,6 +1656,25 @@ test("publishes a source-traced creatine guide with a product example", async ()
   );
   const related = await (await render("/nutrition/supplement-evidence-and-safety")).text();
   assert.match(related, /href="\/nutrition\/creatine"/);
+});
+
+test("publishes the older-adult guides with sourced figures and working product links", async () => {
+  const protein = (await (await render("/nutrition/protein-for-older-adults")).text()).replace(/<!-- -->/g, "");
+  // 150 lb is 68.04 kg; each cell is that weight times the published g/kg figure.
+  assert.match(protein, /<th scope="row">150 lb<\/th><td>54 g<\/td><td>68 to 82 g<\/td><td>82 to 109 g<\/td>/);
+  assert.match(protein, /kidney disease/i);
+  const medicines = (await (await render("/nutrition/supplements-and-medicines")).text()).replace(/<!-- -->/g, "");
+  assert.match(medicines, /Do not stop a prescribed medicine/);
+  // Product cautions follow from the labels: each ingredient below is on that product's panel.
+  assert.match(medicines, /Core Aminos<\/a>:<\/strong> calcium[^<]*tryptophan, which matters with sertraline/);
+  assert.match(medicines, /540 µg of vitamin K and 134 mg of vitamin E a day/);
+  assert.match(await (await render("/supplements/core-aminos")).text(), /L-tryptophan[\s\S]*serotonin syndrome/);
+  for (const path of SUPPLEMENT_PAGES) assert.ok(medicines.includes(`href="${path}"`), `medicines guide covers ${path}`);
+  for (const [pathname, html] of [["protein", protein], ["medicines", medicines]]) {
+    const article = jsonLdBlocks(html).find((item) => item["@type"] === "Article");
+    const visible = [...html.matchAll(/<li id="source-\d+"><a href="([^"]+)"/g)].map(([, url]) => url.replace(/&amp;/g, "&"));
+    assert.deepEqual(article.citation.map(({ url }) => url), visible, `${pathname}: citation matches sources`);
+  }
 });
 
 test("describes every product page as a WebPage about a DietarySupplement, citing its visible sources", async () => {

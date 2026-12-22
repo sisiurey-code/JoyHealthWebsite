@@ -21,7 +21,6 @@ same audit runs against the built Worker inside `npm run check`, checking
 sitemap structure, metadata uniqueness, canonicals, social metadata, internal
 page/fragment links, reachability, linked assets, and 404 behavior. HTTP checks
 fail rather than silently following a canonical resource through a redirect.
-See [`SEO_AUDIT.md`](SEO_AUDIT.md) for the dated findings and validation limits.
 
 ## Answer engines and AI assistants
 
@@ -198,7 +197,7 @@ Run release validation from a clean checkout with Node.js 22.13 or newer:
 ```bash
 npm ci
 npm run check
-node -e "const fs=require('node:fs');const m=JSON.parse(fs.readFileSync('dist/server/vinext-prerender.json','utf8'));const pages=m.routes.filter(r=>r.reason!=='api');const bad=pages.filter(r=>r.status!=='rendered'||r.revalidate!==false);if(bad.length||pages.length!==21){console.error(bad);process.exit(1)}console.log('Verified 20 public routes plus the 404 as static artifacts; /feed.xml, /robots.txt, and /data/* are served by the Worker.')"
+node -e "const fs=require('node:fs');const m=JSON.parse(fs.readFileSync('dist/server/vinext-prerender.json','utf8'));const pages=m.routes.filter(r=>r.reason!=='api');const bad=pages.filter(r=>r.status!=='rendered'||r.revalidate!==false);if(bad.length||pages.length!==23){console.error(bad);process.exit(1)}console.log('Verified 22 public routes plus the 404 as static artifacts; /feed.xml, /robots.txt, and /data/* are served by the Worker.')"
 npx wrangler deploy --dry-run --config dist/server/wrangler.json
 ```
 
@@ -282,7 +281,7 @@ process.stdin.on("end", () => {
 '
 ```
 
-The expected count is 20. Investigate any other count against
+The expected count is 22. Investigate any other count against
 `app/lib/publications.ts` and the rendered integration test before treating it
 as intentional.
 

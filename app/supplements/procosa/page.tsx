@@ -67,9 +67,10 @@ export default function ProcosaPage() {
       testing={
         <>
           <p>
-            Yes. Procosa is certified to NSF/ANSI 173: NSF&apos;s official listing for USANA&apos;s
-            Salt Lake City facility names PROCOSA™ under NSF/ANSI 173, with a
-            recommended daily serving of 3 tablets.
+            Yes. Procosa is certified to NSF/ANSI 173, the dietary supplement
+            standard. NSF&apos;s official listing for USANA&apos;s Salt Lake
+            City facility names PROCOSA™, with a recommended daily serving of 3
+            tablets.
             <Citation source={2} />
           </p>
           <p className="usana-interpretation">
@@ -108,7 +109,7 @@ export default function ProcosaPage() {
           </li>
         </>
       }
-      relatedGuides={["supplement-evidence-and-safety", "reading-food-labels"]}
+      relatedGuides={["supplements-and-medicines", "supplement-evidence-and-safety", "reading-food-labels"]}
     />
   );
 }

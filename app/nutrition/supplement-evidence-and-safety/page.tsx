@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Citation } from "../../components/citation";
 import { GuideBreadcrumbs } from "../../components/guide-breadcrumbs";
 import { GuideContents } from "../../components/guide-contents";
+import { LastUpdated } from "../../components/last-updated";
 import { RelatedGuides } from "../../components/related-guides";
 import { JsonLd } from "../../components/json-ld";
 import {
-  formatEditorialDate,
   SUPPLEMENT_EVIDENCE_GUIDE,
 } from "../../lib/publications";
 import {
@@ -34,19 +34,15 @@ export default function SupplementEvidenceAndSafetyGuide() {
           <h1>{title}</h1>
           <p className="guide-dek">
             In the United States, FDA does not approve dietary supplements for
-            safety or effectiveness before they are sold.<Citation source={1} />{" "}
-            That is why a label, a marketing claim, supporting research,
-            product identity, and personal safety each need their own check.
-            This guide keeps them separate so one reassuring detail does not
-            stand in for the whole evaluation.
+            safety or effectiveness before they are sold.
+            <Citation source={1} /> That leaves the label, the marketing claim,
+            the research, the product&apos;s identity, and your own safety to
+            check separately. This guide takes them one at a time, so one
+            reassuring detail does not stand in for the rest.
           </p>
           <div className="guide-meta" role="group" aria-label="Article details">
             <p>Prepared by <strong>Joy Health</strong></p>
-            <p>
-              <time dateTime={guide.datePublished}>
-                {`Published ${formatEditorialDate(guide.datePublished)}`}
-              </time>
-            </p>
+            <LastUpdated page={guide} />
           </div>
         </header>
 
@@ -56,20 +52,21 @@ export default function SupplementEvidenceAndSafetyGuide() {
           <h2 id="meaning-title">Are dietary supplements FDA approved before they are sold?</h2>
           <div className="guide-copy">
             <p>
-              In the United States, FDA does not approve dietary supplements
-              for safety, effectiveness, or labeling before they are sold.
-              Companies are responsible for meeting applicable requirements,
-              while FDA&apos;s enforcement role is primarily after products enter
-              the market.<Citation source={1} /> That regulatory structure does
-              not prove a specific product is unsafe, but it does make
-              premarket approval the wrong assumption.
+              FDA does not approve dietary supplements for safety,
+              effectiveness, or labeling before they are sold. Companies are
+              responsible for meeting the requirements that apply to them, and
+              FDA&apos;s enforcement comes mainly after a product is on the
+              market.
+              <Citation source={1} /> That does not prove a specific product is
+              unsafe. It does mean you can&apos;t assume anyone approved it
+              first.
             </p>
             <p>
-              A useful evaluation therefore asks five separate questions: What
-              does the label declare? What is the product&apos;s regulatory status?
-              What evidence supports the exact claim? What is known about
-              product identity and quality? What safety issues matter in the
-              intended situation?
+              So there are five separate questions to ask. What does the label
+              declare? What is the product&apos;s regulatory status? What
+              evidence supports the exact claim? What is known about its
+              identity and quality? What safety issues matter for the person
+              taking it?
             </p>
             <aside className="key-point" aria-label="Key point">
               <strong>One check cannot answer all five questions.</strong> A
@@ -83,20 +80,21 @@ export default function SupplementEvidenceAndSafetyGuide() {
           <h2 id="evidence-title">What a Supplement Facts label, a quality seal, and a study can each tell you</h2>
           <div className="guide-copy">
             <p>
-              These sources have distinct roles. FDA describes regulation,
-              labeling, and enforcement notices. NIH&apos;s Office of Dietary
-              Supplements explains label and quality questions. FTC explains
-              the evidence expected for objective advertising claims. None
-              evaluates every supplement or replaces individual safety review.
+              Each source here has its own job. FDA covers regulation, labeling,
+              and enforcement notices. NIH&apos;s Office of Dietary Supplements
+              covers labels and quality. The Federal Trade Commission (FTC)
+              covers the evidence expected behind advertising claims. None of
+              them evaluates every supplement or replaces a safety check for one
+              person.
             </p>
             <dl className="label-terms">
               <div>
                 <dt>Supplement Facts</dt>
                 <dd>
-                  The label identifies the serving size, declared dietary
+                  The label gives the serving size, the declared dietary
                   ingredients, and their amounts, with other ingredients listed
                   separately. It tells you what the company declares, not
-                  whether the product will produce a claimed result.
+                  whether the product will do what it claims.
                   <Citation source={1} /><Citation source={2} />
                 </dd>
               </div>
@@ -105,36 +103,39 @@ export default function SupplementEvidenceAndSafetyGuide() {
                 <dd>
                   FTC guidance says objective health and safety claims need
                   competent and reliable scientific evidence. The exact wording
-                  matters: evidence for one ingredient, dose, population, or
-                  outcome may not establish a broader claim for another.
+                  matters. Evidence for one ingredient, dose, group of people,
+                  or outcome may not support a broader claim.
                   <Citation source={3} />
                 </dd>
               </div>
               <div>
                 <dt>Identity and quality</dt>
                 <dd>
-                  An independent quality seal may address manufacturing,
-                  ingredient identity, label accuracy, or contaminants within
-                  its stated program. NIH cautions that such a seal does not
-                  guarantee safety or effectiveness.<Citation source={2} />
+                  An independent quality seal may cover manufacturing,
+                  ingredient identity, label accuracy, or contaminants,
+                  depending on the program. NIH cautions that a seal does not
+                  guarantee a product is safe or effective.
+                  <Citation source={2} />
                 </dd>
               </div>
               <div>
                 <dt>Safety context</dt>
                 <dd>
-                  Supplements can interact with medicines or other supplements
-                  and can matter around surgery or health conditions. These
-                  questions depend on the actual product and person, not merely
-                  the product category.<Citation source={2} />
+                  Supplements can interact with medicines or with other
+                  supplements, and they can matter around surgery or with a
+                  health condition. The answer depends on the actual product and
+                  the person taking it, not just the type of supplement.
+                  <Citation source={2} />
                 </dd>
               </div>
               <div>
                 <dt>Enforcement notices</dt>
                 <dd>
-                  FDA&apos;s health-fraud database can identify some products cited
-                  in agency actions, but FDA says it represents only a small
+                  FDA&apos;s health-fraud database lists some products cited in
+                  agency actions, but FDA says it represents only a small
                   fraction of potentially hazardous products. Absence from the
-                  database is not evidence of safety.<Citation source={4} />
+                  database is not evidence of safety.
+                  <Citation source={4} />
                 </dd>
               </div>
             </dl>
@@ -146,69 +147,72 @@ export default function SupplementEvidenceAndSafetyGuide() {
           <div className="guide-copy">
             <ol className="reading-steps">
               <li>
-                <h3>Capture the exact product and label.</h3>
+                <h3>Write down the exact product and label.</h3>
                 <p>
-                  Record the dietary ingredient, form, amount per serving,
-                  serving size, other ingredients, warnings, and company. Do
-                  not reduce a multi-ingredient product to its largest word.
+                  Note the dietary ingredients, their form, the amount per
+                  serving, the serving size, the other ingredients, the
+                  warnings, and the company. Don&apos;t reduce a product with
+                  many ingredients to the biggest word on the front.
                   <Citation source={1} /><Citation source={2} />
                 </p>
               </li>
               <li>
-                <h3>Write the exact claim.</h3>
+                <h3>Write down the exact claim.</h3>
                 <p>
-                  Separate the product&apos;s explicit claim from the benefit you
-                  hope it will provide. Vague words such as “support” do not
-                  identify a measurable outcome by themselves.
+                  Separate what the product actually claims from the benefit you
+                  hope for. A vague word such as “support” does not, by itself,
+                  name an outcome anyone could measure.
                   <Citation source={3} />
                 </p>
               </li>
               <li>
                 <h3>Match the evidence to the claim.</h3>
                 <p>
-                  Check whether research addresses the relevant ingredient or
-                  product, form, dose, population, outcome, comparison, and
-                  duration. An association, laboratory result, or study of a
-                  different formulation should not silently become proof of the
-                  product&apos;s advertising claim.<Citation source={3} />
+                  Check that the research covers the relevant ingredient or
+                  product, form, dose, group of people, outcome, comparison, and
+                  length of time. An association, a lab result, or a study of a
+                  different formula is not proof of this product&apos;s claim.
+                  <Citation source={3} />
                 </p>
               </li>
               <li>
                 <h3>Keep quality separate from efficacy.</h3>
                 <p>
-                  Read what a certification program actually tests. Confirmation
-                  of identity or manufacturing quality does not establish that
-                  taking the product improves a health outcome.
+                  Read what a certification program actually tests. Confirming a
+                  product&apos;s identity or manufacturing quality does not show
+                  that taking it improves a health outcome.
                   <Citation source={2} />
                 </p>
               </li>
               <li>
-                <h3>Screen the intended use for safety.</h3>
+                <h3>Ask a pharmacist about safety.</h3>
                 <p>
-                  Consider medicines, other supplements, surgery, pregnancy,
-                  breastfeeding, allergies, and health conditions with a
-                  pharmacist or other qualified professional who can review the
-                  exact product.<Citation source={2} />
+                  Go over your medicines, other supplements, any surgery,
+                  pregnancy, breastfeeding, allergies, and health conditions
+                  with a pharmacist or other qualified professional who can
+                  review the exact product.
+                  <Citation source={2} />
                 </p>
               </li>
               <li>
-                <h3>Check notices without treating silence as clearance.</h3>
+                <h3>Look for warnings, but don&apos;t take silence as approval.</h3>
                 <p>
-                  Search relevant FDA warnings, recalls, and health-fraud
-                  notices, but do not interpret an empty search as an approval
-                  or safety finding.<Citation source={4} />
+                  Search FDA&apos;s warnings, recalls, and health-fraud notices.
+                  An empty search does not mean the product was approved or
+                  found safe.
+                  <Citation source={4} />
                 </p>
               </li>
             </ol>
             <div className="worked-example">
               <p className="eyebrow">A narrow example</p>
               <p>
-                A bottle can carry a Supplement Facts panel, use a “supports”
-                claim, and display a quality seal. Those three observations may
-                describe the label, the advertising, and one quality program.
-                They still do not establish the claimed benefit or settle
-                safety for a person taking medicines. Each question needs its
-                own evidence.<Citation source={2} /><Citation source={3} />
+                A bottle can carry a Supplement Facts panel, a “supports” claim,
+                and a quality seal. Those tell you about the label, the
+                advertising, and one quality program. They still do not show
+                that the product delivers the benefit, or that it is safe for
+                someone taking medicines. Each question needs its own evidence.
+                <Citation source={2} /><Citation source={3} />
               </p>
             </div>
           </div>
@@ -219,16 +223,32 @@ export default function SupplementEvidenceAndSafetyGuide() {
           <div className="guide-copy">
             <ul className="limit-list">
               <li>This guide does not recommend products, brands, ingredients, doses, or retailers.</li>
-              <li>It does not diagnose a deficiency or evaluate treatment for a symptom or condition.</li>
-              <li>A compliant-looking label does not establish label accuracy, benefit, or safety.</li>
-              <li>A quality seal answers only the questions within that program&apos;s published scope.</li>
-              <li>Absence from an FDA warning database is not evidence that a product has been reviewed or cleared.</li>
-              <li>General interaction warnings cannot replace review of a person&apos;s medicines, conditions, and intended use.</li>
+              <li>
+                It does not diagnose a deficiency or evaluate treatment for a
+                symptom or condition.
+              </li>
+              <li>
+                A label that looks right does not prove that it is accurate, or
+                that the product works or is safe.
+              </li>
+              <li>
+                A quality seal answers only the questions its program sets out
+                to test.
+              </li>
+              <li>
+                Not appearing in an FDA warning database does not mean a product
+                has been reviewed or cleared.
+              </li>
+              <li>
+                General interaction warnings can&apos;t replace a review of one
+                person&apos;s medicines, conditions, and intended use.
+              </li>
             </ul>
             <p>
-              Seek qualified care for decisions involving medicines, surgery,
-              pregnancy or breastfeeding, symptoms, diagnosed conditions, or a
-              suspected adverse reaction.
+              Talk with a doctor or pharmacist about any decision that involves
+              medicines, surgery, pregnancy or breastfeeding, symptoms, or a
+              diagnosed condition. If you suspect a bad reaction to a
+              supplement, seek medical care.
             </p>
           </div>
         </section>
@@ -237,10 +257,9 @@ export default function SupplementEvidenceAndSafetyGuide() {
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              All four sources were read on August 28, 2026. They provide U.S.
-              regulatory, labeling, advertising, quality, and enforcement
-              context. They do not establish that a particular supplement is
-              effective or safe for a particular person.
+              These sources cover U.S. regulation, labeling, advertising, quality, and enforcement. They
+              do not show that a particular supplement works, or that it is safe
+              for a particular person.
             </p>
             <ol className="source-list">
               <li id="source-1">
@@ -267,7 +286,11 @@ export default function SupplementEvidenceAndSafetyGuide() {
 
         <section className="guide-provenance" aria-labelledby="about-title">
           <div><p className="eyebrow">About this guide</p><h2 id="about-title">Prepared by Joy Health</h2></div>
-          <div><p>Joy Health is an educational publisher, not a medical practice. The five-question framework is Joy Health interpretation checked against the claim-source record. No external clinical reviewer participated.</p><Link href="/standards">Read our editorial standards</Link></div>
+          <div><p>
+            Joy Health is an educational publisher, not a medical practice. The
+            five questions are our own interpretation, built from the sources
+            above. No external clinical reviewer participated.
+          </p><Link href="/standards">Read our editorial standards</Link></div>
         </section>
         <aside className="medical-note" aria-label="Medical information notice"><strong>Medical information notice:</strong> Joy Health offers general education, not medical advice, diagnosis, or treatment. Seek qualified care for personal medical questions and urgent help for emergencies.</aside>
       </article>

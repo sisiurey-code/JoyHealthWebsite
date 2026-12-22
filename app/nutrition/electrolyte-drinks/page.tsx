@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Citation } from "../../components/citation";
 import { GuideBreadcrumbs } from "../../components/guide-breadcrumbs";
 import { GuideContents } from "../../components/guide-contents";
+import { LastUpdated } from "../../components/last-updated";
 import { RelatedGuides } from "../../components/related-guides";
 import { JsonLd } from "../../components/json-ld";
 import {
   ELECTROLYTE_DRINKS_GUIDE,
-  formatEditorialDate,
 } from "../../lib/publications";
 import {
   buildArticleJsonLd,
@@ -33,18 +33,14 @@ export default function ElectrolyteDrinksGuide() {
           <p className="eyebrow">Nutrition guide</p>
           <h1>{title}</h1>
           <p className="guide-dek">
-            An electrolyte label can describe a simple mineral drink or a much
-            busier product with carbohydrate, protein, creatine, caffeine, or
-            other ingredients. Start with the job you need the product to do,
-            then check whether the serving actually matches it.
+            An electrolyte drink can be a simple mineral mix or a much busier
+            product with carbohydrate, protein, creatine, caffeine, or other
+            ingredients. Start with the job you need it to do, then check
+            whether a serving actually matches.
           </p>
           <div className="guide-meta" role="group" aria-label="Article details">
             <p>Prepared by <strong>Joy Health</strong></p>
-            <p>
-              <time dateTime={guide.datePublished}>
-                {`Published ${formatEditorialDate(guide.datePublished)}`}
-              </time>
-            </p>
+            <LastUpdated page={guide} />
           </div>
         </header>
 
@@ -55,29 +51,30 @@ export default function ElectrolyteDrinksGuide() {
           <div className="guide-copy">
             <p>
               Electrolytes are electrically charged minerals. Sodium helps
-              regulate extracellular fluid volume; potassium is concentrated
-              inside cells and participates in fluid balance, nerve
-              transmission, and muscle contraction.
-              <Citation source={1} /> A product can contain both without being
-              necessary for every walk, desk day, or glass of water.
+              regulate the volume of fluid outside your cells. Potassium is
+              concentrated inside them and plays a part in fluid balance, nerve
+              signals, and muscle contraction.
+              <Citation source={1} /> A drink can contain both without being
+              something you need for every walk, desk day, or glass of water.
             </p>
             <p>
-              For physically active people, the context changes with exercise
-              duration and intensity, environmental conditions, sweat rate,
-              acclimatization, body size, clothing, and opportunities to drink.
-              The National Athletic Trainers&apos; Association says those
-              differences make universal replacement instructions impossible.
+              For active people, the answer shifts with how long and how hard
+              they exercise, the conditions around them, how much they sweat, how used to
+              the heat they are, their body size, their clothing, and their
+              chances to drink. The National Athletic Trainers&apos; Association
+              says those differences make universal replacement instructions
+              impossible.
               <Citation source={2} />
             </p>
             <p>
-              Start with the Joy Health guide to <Link href="/nutrition/hydration">how much water
+              Start with our guide to <Link href="/nutrition/hydration">how much water
               counts as total water</Link> when the question is ordinary daily hydration rather
               than a product or exercise decision.
             </p>
             <aside className="key-point" aria-label="Key point">
               <strong>“Contains electrolytes” names ingredients, not a need.</strong>{" "}
-              The label still has to answer how much, per what serving, alongside
-              which other ingredients, and for what situation.
+              You still have to ask how much, in what serving, with what else,
+              and for what situation.
             </aside>
           </div>
         </section>
@@ -86,62 +83,63 @@ export default function ElectrolyteDrinksGuide() {
           <h2 id="evidence-title">What to compare on an electrolyte drink label</h2>
           <div className="guide-copy">
             <p>
-              A label and an exercise position statement answer different
-              questions. The label describes the serving. The position
-              statement helps explain why the same drink can be useful in one
-              setting and unnecessary or excessive in another.
+              A label and an expert position statement answer different
+              questions. The label describes the serving. The position statement
+              helps explain why the same drink can be useful in one setting and
+              unnecessary, or too much, in another.
             </p>
             <dl className="label-terms">
               <div>
-                <dt>Serving basis</dt>
+                <dt>Serving size</dt>
                 <dd>
-                  Nutrition information is usually stated per serving, while a
-                  container or packet can hold more than one. Compare products
-                  only after putting them on the same serving basis.
+                  Amounts are usually listed per serving, and a container or
+                  packet can hold more than one. Put products on the same
+                  serving size before you compare them.
                   <Citation source={3} />
                 </dd>
               </div>
               <div>
                 <dt>Sodium</dt>
                 <dd>
-                  Sodium content can matter during substantial sweat loss, but
-                  the Nutrition Facts Daily Value is a whole-day reference, not
-                  a personalized sweat-replacement target. FDA lists 2,300
-                  milligrams as 100 percent Daily Value.
+                  Sodium can matter when you lose a lot of sweat, but the Daily
+                  Value on the label is a reference for a whole day, not a
+                  personal target for replacing what you sweat out. FDA sets that Daily Value at
+                  2,300 mg.
                   <Citation source={2} /><Citation source={3} />
                 </dd>
               </div>
               <div>
                 <dt>Potassium</dt>
                 <dd>
-                  Potassium appears in many foods and some supplements. Kidney
-                  disease and medications that alter potassium excretion can
-                  make added potassium unsafe, so a higher number is not always
-                  a better number.
+                  Many foods and some supplements contain potassium. Kidney
+                  disease, and medicines that change how the body clears
+                  potassium, can make added potassium unsafe, so a higher number
+                  is not always better.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Carbohydrate</dt>
                 <dd>
-                  Carbohydrate can supply fuel during demanding or prolonged
-                  activity, which is a different job from replacing fluid. The
-                  joint sports-nutrition position paper ties fueling strategies
-                  to the event, training load, timing, and individual tolerance.
+                  Carbohydrate can supply fuel during long or demanding
+                  activity, which is a different job from replacing fluid. A
+                  joint position paper on sports nutrition ties fueling to the
+                  event, the training load, the timing, and what each person
+                  tolerates.
                   <Citation source={4} />
                 </dd>
               </div>
               <div>
-                <dt>Extra actives</dt>
+                <dt>Added ingredients</dt>
                 <dd>
-                  Protein, creatine, caffeine, vitamins, or botanical ingredients
-                  turn a hydration product into a mixed-purpose product. Each
-                  brings its own serving and safety questions, and FDA notes
-                  that supplements can interact with medicines and other
-                  supplements.
-                  <Citation source={5} /> <strong>Joy Health interpretation:</strong>{" "}
-                  read every active ingredient rather than letting
-                  “electrolyte” stand in for the whole formula.
+                  Protein, creatine, caffeine, vitamins, or botanicals turn a
+                  hydration drink into a product with several jobs. Each brings
+                  its own serving and safety questions, and FDA notes that
+                  supplements can interact with medicines and other supplements.
+                  <Citation source={5} />{" "}
+                  <strong>Joy Health interpretation:</strong> read every active
+                  ingredient instead of letting “electrolyte” stand in for the
+                  whole formula.
                 </dd>
               </div>
             </dl>
@@ -155,16 +153,16 @@ export default function ElectrolyteDrinksGuide() {
               <li>
                 <h3>Name the job first.</h3>
                 <p>
-                  Decide whether you are choosing an everyday beverage, replacing
-                  meaningful exercise losses, adding fuel, or buying a product
-                  for another active ingredient. Those are not the same task.
+                  Decide whether you want an everyday drink, a way to replace
+                  real exercise losses, extra fuel, or one of the other active
+                  ingredients. Those are different jobs.
                 </p>
               </li>
               <li>
-                <h3>Normalize the serving.</h3>
+                <h3>Put the servings on the same footing.</h3>
                 <p>
-                  Check scoops, packets, fluid ounces, servings per container,
-                  and whether the amounts shown match the amount you would
+                  Check the scoops, packets, fluid ounces, and servings per
+                  container, and whether the amounts shown match what you would
                   actually mix or drink.
                   <Citation source={3} />
                 </p>
@@ -172,30 +170,30 @@ export default function ElectrolyteDrinksGuide() {
               <li>
                 <h3>Read every active line.</h3>
                 <p>
-                  Record sodium, potassium, carbohydrate or added sugars, then
-                  note protein, creatine, caffeine, vitamins, and other actives.
-                  The product&apos;s real complexity is the entire panel.
+                  Note the sodium, the potassium, and the carbohydrate or added
+                  sugars. Then look for protein, creatine, caffeine, vitamins,
+                  and other active ingredients. The whole panel is the product,
+                  not the word on the front.
                 </p>
               </li>
               <li>
                 <h3>Match the situation without forcing a formula.</h3>
                 <p>
-                  Longer, harder, hotter, or high-sweat activity raises different
-                  questions from a short routine session. Individual sweat loss
-                  varies widely, and both too little and too much fluid can be
-                  harmful.
+                  Longer, harder, hotter, or sweatier activity raises different
+                  questions from a short routine session. Sweat loss varies
+                  widely from person to person, and both too little and too much
+                  fluid can be harmful.
                   <Citation source={2} />
                 </p>
               </li>
               <li>
                 <h3>Check whether the simpler option wins.</h3>
                 <p>
-                  Water plus ordinary meals may already cover the job for
-                  activity shorter than about an hour.
-                  <Citation source={2} /> A combined
-                  product earns its price when its specific ingredients and
-                  convenience fit the real use, not simply because the front
-                  label sounds more complete.
+                  Water and ordinary meals may already be enough for activity
+                  shorter than about an hour.
+                  <Citation source={2} /> A combined product earns its price
+                  when you need what is in it and the convenience helps, not
+                  simply because the front label sounds more complete.
                 </p>
               </li>
             </ol>
@@ -204,11 +202,11 @@ export default function ElectrolyteDrinksGuide() {
               <p className="eyebrow">One label, several jobs</p>
               <p>
                 Imagine a powder with sodium, potassium, carbohydrate, protein,
-                and creatine. Calling it an “electrolyte drink” hides most of the
-                decision. It is also a fuel and supplement product. Compare its
-                full serving with what you already eat, drink, and take, then
-                decide whether combining those jobs is useful or merely adds
-                cost and overlap.
+                and creatine. Calling it an “electrolyte drink” hides most of
+                the decision, because it is also a fuel and a supplement.
+                Compare a full serving with what you already eat, drink, and
+                take. Then decide whether combining those jobs is useful or just
+                adds cost and overlap.
               </p>
             </div>
           </div>
@@ -218,17 +216,30 @@ export default function ElectrolyteDrinksGuide() {
           <h2 id="limits-title">When electrolyte guidance needs more context than this guide</h2>
           <div className="guide-copy">
             <ul className="limit-list">
-              <li>This guide does not calculate a personal sweat rate or prescribe fluid, sodium, potassium, carbohydrate, or supplement amounts.</li>
+              <li>
+                This guide does not work out your sweat rate or tell you how
+                much fluid, sodium, potassium, carbohydrate, or supplement to
+                take.
+              </li>
               <li>It does not cover vomiting, diarrhea, oral rehydration therapy, heat illness, or other clinical treatment.</li>
-              <li>Kidney, heart, endocrine, and fluid-restricted conditions can change electrolyte safety.</li>
-              <li>Medication use can alter potassium or sodium handling and requires qualified review.</li>
-              <li>Formulas, flavors, serving sizes, and labels can change. Read the package you are actually considering.</li>
+              <li>
+                Kidney, heart, and endocrine conditions, and any condition that
+                restricts fluid, can change whether electrolytes are safe.
+              </li>
+              <li>
+                Some medicines change how the body handles potassium or sodium,
+                so check with a doctor or pharmacist first.
+              </li>
+              <li>
+                Formulas, flavors, serving sizes, and labels can change. Read
+                the package you are actually considering.
+              </li>
             </ul>
             <p>
-              Seek qualified care for persistent symptoms, illness, medication
-              questions, or a condition that changes fluid or electrolyte
-              needs. Use urgent help for confusion, collapse, severe weakness,
-              seizures, or another emergency.
+              Talk with a doctor about symptoms that persist, an illness,
+              questions about medicines, or a condition that changes your fluid
+              or electrolyte needs. Get urgent help for confusion, collapse,
+              severe weakness, seizures, or any other emergency.
             </p>
           </div>
         </section>
@@ -237,10 +248,10 @@ export default function ElectrolyteDrinksGuide() {
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              Sources were read on August 29, 2026. The exercise statements
-              provide context, FDA explains label interpretation and regulation,
-              and NIH supplies potassium physiology and safety. None provides
-              an individualized plan.
+              The exercise papers give
+              context, FDA explains labels and regulation, and NIH covers how
+              potassium works and when it can be unsafe. None of them gives a
+              plan for an individual.
             </p>
             <ol className="source-list">
               <li id="source-1">
@@ -314,9 +325,8 @@ export default function ElectrolyteDrinksGuide() {
           <div>
             <p>
               Joy Health is an educational publisher, not a medical practice.
-              The label-reading sequence is Joy Health interpretation checked
-              against the claim-source record. No external clinical reviewer
-              participated.
+              The label-reading steps are our own interpretation, built from the
+              sources above. No external clinical reviewer participated.
             </p>
             <Link href="/standards">Read our editorial standards</Link>
           </div>

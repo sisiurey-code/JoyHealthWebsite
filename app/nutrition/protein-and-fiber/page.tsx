@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Citation } from "../../components/citation";
 import { GuideBreadcrumbs } from "../../components/guide-breadcrumbs";
 import { GuideContents } from "../../components/guide-contents";
+import { LastUpdated } from "../../components/last-updated";
 import { RelatedGuides } from "../../components/related-guides";
 import { JsonLd } from "../../components/json-ld";
 import {
-  formatEditorialDate,
   PROTEIN_AND_FIBER_GUIDE,
 } from "../../lib/publications";
 import {
@@ -33,20 +33,16 @@ export default function ProteinAndFiberGuide() {
           <p className="eyebrow">Nutrition guide</p>
           <h1>{title}</h1>
           <p className="guide-dek">
-            Protein and fiber can appear in the same food, but they are not the
-            same nutrient and do not form one combined score. This guide keeps
-            their definitions, food sources, and reference values separate. It
-            does not calculate a personal target.
+            Protein and fiber can turn up in the same food, but they are
+            different nutrients, and no single score covers both. This guide
+            explains what each one is, which foods supply it, and what the
+            recommended amounts mean. It does not set a target for you.
           </p>
           <div className="guide-meta" role="group" aria-label="Article details">
             <p>
               Prepared by <strong>Joy Health</strong>
             </p>
-            <p>
-              <time dateTime={guide.datePublished}>
-                {`Published ${formatEditorialDate(guide.datePublished)}`}
-              </time>
-            </p>
+            <LastUpdated page={guide} />
           </div>
         </header>
 
@@ -56,30 +52,28 @@ export default function ProteinAndFiberGuide() {
           <h2 id="meaning-title">Which foods contribute protein, fiber, or both?</h2>
           <div className="guide-copy">
             <p>
-              Protein is a group of molecules built from amino acids. The
-              National Academies describes proteins as structural and
-              functional components of cells.
-              <Citation source={1} /> Dietary fiber, in the FDA label context,
-              is a defined category of nondigestible carbohydrates and lignin.
-              <Citation source={2} /> Those definitions describe two different
-              things.
+              Protein is a group of molecules built from amino acids, and the
+              National Academies describes proteins as structural and functional
+              parts of cells.
+              <Citation source={1} /> Dietary fiber, as FDA uses the term on
+              labels, is a defined category of nondigestible carbohydrates, plus
+              lignin.
+              <Citation source={2} />
             </p>
             <p>
-              Some foods can contribute both. Beans, peas, lentils, nuts,
-              seeds, and soy appear in current federal guidance as plant protein
-              foods.
-              <Citation source={3} /> Joy Health infers that, because they are
-              plants, some can also contain intrinsic fiber under FDA&apos;s
-              definition, which names vegetables, whole grains, and fruits
-              among its examples.
-              <Citation source={2} /> The actual grams depend on the food,
-              preparation, and serving, so this guide does not treat those
-              foods as nutritionally interchangeable.
+              Some foods can supply both. Current federal guidance lists beans,
+              peas, lentils, nuts, seeds, and soy as plant protein foods.
+              <Citation source={3} /> Because they are plants, we infer that
+              some also contain what FDA calls intrinsic fiber, which it
+              illustrates with vegetables, whole grains, and fruits.
+              <Citation source={2} /> The actual grams depend on the food, how
+              it is prepared, and the serving, so we don&apos;t treat these
+              foods as interchangeable.
             </p>
             <aside className="key-point" aria-label="Key point">
-              <strong>Ask two questions.</strong> What in this meal may
-              contribute protein? What may contribute fiber? One answer does
-              not automatically supply the other.
+              <strong>Ask two questions.</strong> What in this meal supplies
+              protein? What supplies fiber? Answering one does not answer the
+              other.
             </aside>
           </div>
         </section>
@@ -88,63 +82,61 @@ export default function ProteinAndFiberGuide() {
           <h2 id="evidence-title">How much protein and fiber is recommended? RDA, AI, and Daily Value</h2>
           <div className="guide-copy">
             <p>
-              Nutrition numbers can look contradictory when their labels are
-              removed. The sources below use three different systems: Dietary
-              Reference Intakes from the National Academies, Daily Values for
-              U.S. labels from FDA, and current federal dietary policy. They are
-              not synonyms.
+              Nutrition numbers can seem to contradict each other until you know
+              where each one comes from. Three systems are at work below:
+              Dietary Reference Intakes from the National Academies, Daily
+              Values that FDA sets for U.S. labels, and goals in current federal
+              dietary policy. They answer different questions.
             </p>
             <dl className="label-terms">
               <div>
                 <dt>Protein RDA</dt>
                 <dd>
-                  For healthy adults, the National Academies Recommended
-                  Dietary Allowance is 0.8 grams per kilogram of body weight per
-                  day. An RDA is intended to cover the requirement of nearly all
-                  healthy people in a defined group. It is not a label Daily
-                  Value and is not an individualized assessment.
+                  For healthy adults, the National Academies&apos; Recommended
+                  Dietary Allowance (RDA) is 0.8 g per kilogram of body weight a
+                  day. An RDA is meant to cover the needs of nearly all healthy
+                  people in a group. It is not the Daily Value on a label, and
+                  it is not an assessment of you.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Current protein policy goal</dt>
                 <dd>
-                  The Dietary Guidelines for Americans, 2025–2030 separately
-                  states a protein goal of 1.2 to 1.6 grams per kilogram per day,
-                  adjusted as needed for individual calorie requirements. That
-                  is current federal policy language, not a renamed National
-                  Academies RDA.
+                  The Dietary Guidelines for Americans, 2025–2030 set a separate
+                  protein goal of 1.2 to 1.6 g per kilogram a day, adjusted as
+                  needed for individual calorie needs. That is current federal
+                  policy, not a new RDA.
                   <Citation source={3} />
                 </dd>
               </div>
               <div>
                 <dt>Protein Daily Value</dt>
                 <dd>
-                  FDA&apos;s Daily Value for protein is 50 grams for nutrition
-                  labeling. Percent Daily Value shows how much a serving
-                  contributes to that label reference. Joy Health does not use
-                  it as a personal prescription.
+                  FDA&apos;s Daily Value for protein is 50 g. The percent Daily
+                  Value on a label shows how much one serving adds toward that
+                  figure. It is a labeling reference, so we don&apos;t use it as
+                  a personal target.
                   <Citation source={4} />
                 </dd>
               </div>
               <div>
                 <dt>Fiber Adequate Intake</dt>
                 <dd>
-                  The National Academies set the total-fiber Adequate Intake
-                  using 14 grams per 1,000 kilocalories, which produces
-                  age- and sex-specific reference amounts. An AI is used when
-                  evidence is not sufficient to establish an Estimated Average
-                  Requirement and an RDA. This guide does not turn that formula
-                  into a personal calculation.
+                  The National Academies based the Adequate Intake (AI) for
+                  total fiber on 14 g per 1,000 calories, which gives different
+                  amounts by age and sex. An AI is used when there is not enough
+                  evidence to set an average requirement and an RDA. We have not
+                  turned the formula into a personal calculation.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Fiber Daily Value</dt>
                 <dd>
-                  FDA&apos;s Daily Value for dietary fiber is 28 grams for
-                  nutrition labeling. That single label reference is not the
-                  same thing as the age- and sex-specific Adequate Intakes.
+                  FDA&apos;s Daily Value for dietary fiber is 28 g. That is a
+                  single labeling figure, separate from the Adequate Intakes,
+                  which vary by age and sex.
                   <Citation source={4} />
                 </dd>
               </div>
@@ -159,43 +151,39 @@ export default function ProteinAndFiberGuide() {
               <li>
                 <h3>Start with the food, not a nutrient score.</h3>
                 <p>
-                  Name what is in the meal. Current policy lists animal and
-                  plant protein foods, while FDA gives vegetables, fruits,
-                  whole grains, cereal bran, and flours as examples with
-                  intrinsic fiber.
-                  <Citation source={2} />
-                  <Citation source={3} />
+                  Name what is in the meal. Current policy lists both animal and
+                  plant protein foods, and FDA gives vegetables, fruits, whole
+                  grains, cereal bran, and flours as examples with intrinsic
+                  fiber.
+                  <Citation source={2} /><Citation source={3} />
                 </p>
               </li>
               <li>
                 <h3>Keep the two searches separate.</h3>
                 <p>
-                  A protein food may contribute little fiber. A fiber source may
-                  contribute little protein. Foods such as beans or lentils can
-                  contribute both, but that overlap is a property to notice,
-                  not a required pairing.
+                  A protein food may have little fiber, and a fiber source may
+                  have little protein. Foods such as beans and lentils can
+                  supply both, which is worth noticing but not something every
+                  meal needs.
                 </p>
               </li>
               <li>
-                <h3>Check the serving basis on packaged foods.</h3>
+                <h3>Check the serving size on packaged foods.</h3>
                 <p>
-                  Protein and Dietary Fiber are listed in grams on the
-                  Nutrition Facts panel. Read the serving size first, then use
-                  the grams and any displayed percent Daily Value for that
-                  serving.
-                  <Citation source={4} /> See the complete Joy Health guide to
-                  <Link href="/nutrition/reading-food-labels">
-                    {" "}reading a Nutrition Facts label
-                  </Link>
-                  .
+                  Protein and dietary fiber are listed in grams on the Nutrition
+                  Facts panel. Read the serving size first, then the grams and
+                  any percent Daily Value shown for that serving.
+                  <Citation source={4} /> Our guide to{" "}
+                  <Link href="/nutrition/reading-food-labels">reading a Nutrition Facts label</Link>{" "}
+                  goes through the whole panel.
                 </p>
               </li>
               <li>
-                <h3>Name the reference before using a number.</h3>
+                <h3>Know which number you are looking at.</h3>
                 <p>
-                  Ask whether a number is an RDA, an AI, an FDA Daily Value, or
-                  a federal policy goal. Do not add them together or assume
-                  that they answer the same question.
+                  Ask whether a figure is an RDA, an AI, an FDA Daily Value, or
+                  a federal policy goal. They answer different questions, so
+                  don&apos;t add them together.
                 </p>
               </li>
             </ol>
@@ -203,13 +191,12 @@ export default function ProteinAndFiberGuide() {
             <div className="worked-example">
               <p className="eyebrow">A narrow comparison</p>
               <p>
-                Imagine a packaged food lists 10 grams of protein and 7 grams
-                of dietary fiber per serving. Against FDA&apos;s label references,
-                those amounts equal 20% of the 50-gram protein Daily Value and
-                25% of the 28-gram fiber Daily Value. That arithmetic describes
-                one labeled serving. It does not show that the food supplies
-                20% or 25% of a particular person&apos;s requirement, and it does
-                not make the two nutrients equivalent.
+                Imagine a packaged food with 10 g of protein and 7 g of dietary
+                fiber per serving. Against FDA&apos;s Daily Values of 50 g and
+                28 g, that is 20% for protein and 25% for fiber. The percentages
+                describe one serving of that food. They do not mean it covers
+                20% or 25% of what you need, or that the two nutrients are
+                equivalent.
                 <Citation source={4} />
               </p>
             </div>
@@ -221,36 +208,36 @@ export default function ProteinAndFiberGuide() {
           <div className="guide-copy">
             <ul className="limit-list">
               <li>
-                This guide explains reference systems but does not select among
-                them for an individual or calculate an intake goal.
+                This guide explains the reference systems. It does not choose
+                one for you or work out an intake goal.
               </li>
               <li>
-                The National Academies RDA and AI apply to healthy populations
-                within their stated life-stage groups. The current federal
-                protein goal is a separate policy statement.
-                <Citation source={1} />
-                <Citation source={3} />
+                The RDA and AI apply to healthy people in the age and life-stage
+                groups they were set for. The current federal protein goal is a
+                separate policy statement.
+                <Citation source={1} /><Citation source={3} />
               </li>
               <li>
-                FDA&apos;s dietary-fiber category includes intrinsic plant fibers
-                and selected isolated or synthetic fibers. That shared label
-                category does not mean all fiber types have identical effects.
+                FDA&apos;s fiber category includes intrinsic plant fiber and
+                some isolated or synthetic fibers. Sharing a label category does
+                not mean they all have the same effects.
                 <Citation source={2} />
               </li>
               <li>
-                Food examples identify possible sources, not equivalent
-                amounts, digestibility, amino-acid profiles, or health effects.
+                The foods named here are possible sources. We do not compare how
+                much they supply, how well they are digested, their amino acids,
+                or their health effects.
               </li>
               <li>
                 Bodybuilding, protein powders, weight change, kidney disease,
-                gastrointestinal treatment, pregnancy, and individualized
-                nutrition are outside this guide.
+                digestive treatment, pregnancy, and individual nutrition plans
+                are outside this guide.
               </li>
             </ul>
             <p>
               If a medical condition, prescribed diet, digestive concern, or
-              life stage changes your needs, use qualified professional
-              guidance for decisions that depend on your circumstances.
+              life stage changes what you need, talk with a doctor or registered
+              dietitian.
             </p>
           </div>
         </section>
@@ -259,10 +246,11 @@ export default function ProteinAndFiberGuide() {
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              All four sources were read on August 22, 2026. The National
-              Academies report defines DRIs, FDA defines label terms and Daily
-              Values, and the Dietary Guidelines states current federal policy.
-              No health-outcome claim from these sources is adopted here.
+              The National
+              Academies report defines the reference intakes, FDA defines the
+              label terms and Daily Values, and the Dietary Guidelines state
+              current federal policy. We did not use them to make claims about
+              health effects.
             </p>
             <ol className="source-list">
               <li id="source-1">
@@ -290,7 +278,7 @@ export default function ProteinAndFiberGuide() {
                 </p>
               </li>
               <li id="source-3">
-                <a href="https://cdn.realfood.gov/DGA.pdf">
+                <a href="https://www.realfood.gov/documents/DGA.pdf">
                   Dietary Guidelines for Americans, 2025–2030
                 </a>
                 <p>
@@ -326,9 +314,8 @@ export default function ProteinAndFiberGuide() {
           <div>
             <p>
               Joy Health is an educational publisher, not a medical practice.
-              Protein and fiber have separate claim maps in the source record
-              for this page. The reading sequence and examples are Joy Health
-              interpretation. No external clinical reviewer participated.
+              The steps and examples are our own interpretation, built from the
+              sources above. No external clinical reviewer participated.
             </p>
             <Link href="/standards">Read our editorial standards</Link>
           </div>

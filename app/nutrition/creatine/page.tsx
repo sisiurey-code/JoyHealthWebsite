@@ -4,9 +4,10 @@ import { Citation } from "../../components/citation";
 import { GuideBreadcrumbs } from "../../components/guide-breadcrumbs";
 import { GuideContents } from "../../components/guide-contents";
 import { JsonLd } from "../../components/json-ld";
+import { LastUpdated } from "../../components/last-updated";
 import { RelatedGuides } from "../../components/related-guides";
 import { SourceList, type Source } from "../../components/source-list";
-import { CREATINE_GUIDE, formatEditorialDate } from "../../lib/publications";
+import { CREATINE_GUIDE } from "../../lib/publications";
 import {
   buildArticleJsonLd,
   buildGuideBreadcrumbJsonLd,
@@ -127,18 +128,18 @@ export default function CreatineGuide() {
           <h1>{title}</h1>
           <p className="guide-dek">
             For healthy adults, creatine monohydrate has a steady safety record
-            in the trials we reviewed, the longest about two years, and its
+            in the trials we reviewed, the longest about two years. Its
             best-supported benefit is modest: a little more strength gain when
             it is paired with resistance training, including for older adults.
             <Citation source={1} /><Citation source={2} /><Citation source={3} />{" "}
             Studies have not found kidney harm in healthy people, though
-            creatine can raise a common kidney blood test, and early weight
-            gain is attributed to water retention.
+            creatine can raise a common kidney blood test, and early weight gain
+            is attributed to water retention.
             <Citation source={4} /><Citation source={1} /> Claims about memory,
-            mood, and bone are much less settled. This guide separates those
-            findings; it does not tell you whether to take creatine.
+            mood, and bone are much less settled. This guide takes each finding
+            in turn. It does not tell you whether to take creatine.
           </p>
-          <div className="guide-meta" role="group" aria-label="Article details"><p>Prepared by <strong>Joy Health</strong></p><p><time dateTime={guide.datePublished}>{`Published ${formatEditorialDate(guide.datePublished)}`}</time></p></div>
+          <div className="guide-meta" role="group" aria-label="Article details"><p>Prepared by <strong>Joy Health</strong></p><LastUpdated page={guide} /></div>
         </header>
 
         <GuideContents />
@@ -420,9 +421,7 @@ export default function CreatineGuide() {
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              All sources were read on September 23, 2026, and the FDA
-              letter was re-read on September 29, 2026; several are
-              abstracts only, as marked. Many creatine researchers disclose
+              We read several of these as abstracts only, as marked. Many creatine researchers disclose
               ties to creatine manufacturers, including AlzChem, or to the
               International Society of Sports Nutrition, which accepts industry
               sponsorship. We note those ties on each source.
@@ -433,7 +432,12 @@ export default function CreatineGuide() {
 
         <RelatedGuides guide={guide} />
 
-        <section className="guide-provenance" aria-labelledby="about-title"><div><p className="eyebrow">About this guide</p><h2 id="about-title">Prepared by Joy Health</h2></div><div><p>Joy Health is an educational publisher, not a medical practice. The ordering of findings by strength of evidence is Joy Health interpretation checked against the claim-source record. No external clinical reviewer participated.</p><Link href="/standards">Read our editorial standards</Link></div></section>
+        <section className="guide-provenance" aria-labelledby="about-title"><div><p className="eyebrow">About this guide</p><h2 id="about-title">Prepared by Joy Health</h2></div><div><p>
+          Joy Health is an educational publisher, not a medical practice. The
+          order of the findings, from best supported to least, is our own
+          interpretation of the sources above. No external clinical reviewer
+          participated.
+        </p><Link href="/standards">Read our editorial standards</Link></div></section>
         <aside className="medical-note" aria-label="Medical information notice"><strong>Medical information notice:</strong> Joy Health offers general education, not medical advice, diagnosis, or treatment. Seek qualified care for personal medical questions and urgent help for emergencies.</aside>
       </article>
       <JsonLd data={articleJsonLd} />

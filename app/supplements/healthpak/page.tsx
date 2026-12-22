@@ -19,8 +19,8 @@ export const metadata: Metadata = buildSupplementMetadata(product);
 const sources = [
   labelSource("healthpak"),
   NSF_LISTING,
-  odsSheet("Magnesium", "Magnesium", "Used for the supplemental magnesium upper limit, effects of high doses, kidney function, spacing from medicines, adult RDAs, U.S. intakes, and food sources. RDAs, U.S. intake data, and food sources re-read September 24, 2026."),
-  odsSheet("Niacin", "Niacin", "Used for the niacin upper limit, its basis in skin flushing, adult RDAs, and U.S. intakes from food. RDAs, U.S. intake data, and food sources re-read September 24, 2026."),
+  odsSheet("Magnesium", "Magnesium", "Used for the supplemental magnesium upper limit, effects of high doses, kidney function, spacing from medicines, adult RDAs, U.S. intakes, and food sources."),
+  odsSheet("Niacin", "Niacin", "Used for the niacin upper limit, its basis in skin flushing, adult RDAs, and U.S. intakes from food."),
   odsSheet("Calcium", "Calcium", "Used for spacing calcium carbonate from levothyroxine."),
   odsSheet("Vitamin K", "VitaminK", "Used for the warfarin interaction."),
   odsSheet("Vitamin A and Carotenoids", "VitaminA", "Used for the pregnancy caution and counting preformed vitamin A."),
@@ -57,15 +57,14 @@ export default function HealthPakPage() {
             against CellSentials&apos; 2 mg. The complex adds more alpha-lipoic
             acid (125 mg) and quercetin (90 mg) than CellSentials, plus a
             Pterocarpus marsupium extract.
-            <Citation source={1} /> This comparison is Joy Health&apos;s
-            reading of the two labels.
+            <Citation source={1} /> This comparison is our own reading of the
+            labels.
           </p>
           <p>
             The current label, item 100.010105, is the one transcribed here and
             shown in the photo. Compared with the previous label, item
-            100.010104, which Joy Health read from an earlier label photo, it
-            raises alpha-lipoic
-            acid from 63 to 125 mg and quercetin from 78 to 90 mg, lowers the
+            100.010104, which we read from an earlier label photo, it raises
+            alpha-lipoic acid from 63 to 125 mg and quercetin from 78 to 90 mg, lowers the
             Meriva curcumin complex from 58 to 36 mg, drops astaxanthin, and
             adds 50 mg of Pterocarpus marsupium extract. The vitamins,
             minerals, and directions did not change.
@@ -124,9 +123,10 @@ export default function HealthPakPage() {
       testing={
         <>
           <p>
-            Yes. HealthPak is certified to NSF/ANSI 173: NSF&apos;s official listing for USANA&apos;s
-            Salt Lake City facility names Healthpak™ under NSF/ANSI 173, with a
-            recommended daily serving of 2 packets.
+            Yes. HealthPak is certified to NSF/ANSI 173, the dietary supplement
+            standard. NSF&apos;s official listing for USANA&apos;s Salt Lake
+            City facility names Healthpak™, with a recommended daily serving of
+            2 packets.
             <Citation source={2} />
           </p>
           <p className="usana-interpretation">
@@ -173,8 +173,8 @@ export default function HealthPakPage() {
             vitamin A a day, of which 1,032 µg is preformed. NIH advises people
             who are or might be pregnant against high-dose vitamin A
             supplements, above 3,000 µg RAE a day, counting the preformed
-            share of a mixed label. The preformed 1,032 µg is under that
-            3,000 µg.
+            share of a mixed label. At 1,032 µg, the preformed share is under
+            that level.
             <Citation source={7} />
           </li>
           <li>
@@ -186,7 +186,7 @@ export default function HealthPakPage() {
           </li>
         </>
       }
-      relatedGuides={["supplement-evidence-and-safety", "reading-food-labels"]}
+      relatedGuides={["supplements-and-medicines", "supplement-evidence-and-safety", "reading-food-labels"]}
     />
   );
 }

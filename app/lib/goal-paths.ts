@@ -20,7 +20,7 @@ export type GoalPath = Readonly<{
   tryThis: string;
   read: readonly GoalLink[];
   look: GoalLink & Readonly<{ note: string; kind: "product" | "tool" }>;
-  icon: "plate" | "dumbbell" | "puzzle" | "label";
+  icon: "plate" | "hands" | "dumbbell" | "puzzle" | "label";
   tone: "sage" | "apricot" | "citrus" | "sky";
 }>;
 
@@ -41,7 +41,7 @@ export const GOAL_PATHS: readonly GoalPath[] = [
     question: "Where do I start if I want to eat better?",
     // Building balanced meals, "How to build a balanced meal in four steps".
     answer:
-      "With a meal you already eat. Name what is in it and look for more than one kind of food. Our suggestion, not a clinical rule: if one easy addition fits how you eat and what you can get, make it, and if the meal already works, leave it alone.",
+      "With a meal you already eat. Name what is in it and look for more than one kind of food. If one easy addition fits how you eat and what you can get, make it. If the meal already works, leave it alone. That is our suggestion, not a clinical rule.",
     tryThis: "At one meal a day, name what is on the plate before changing anything.",
     read: [guide("building-balanced-meals"), guide("protein-and-fiber")],
     look: {
@@ -53,12 +53,31 @@ export const GOAL_PATHS: readonly GoalPath[] = [
     tone: "sage",
   },
   {
+    id: "older-parent",
+    verb: "care for an older parent",
+    question: "What should I check first when helping an older parent eat well?",
+    // Protein after 60, opening summary and evidence; supplements and medicines, checklist.
+    answer:
+      "Two things: protein and the medicine list. Expert groups advise more protein after 65 than the standard adult allowance, though the evidence for strength exercise is clearer. Several everyday supplements can also change how common medicines work, so check with a pharmacist before adding one.",
+    tryThis:
+      "Put every medicine, vitamin, and powder on one list, with the dose and the time of day, and take it to the next appointment.",
+    read: [guide("protein-for-older-adults"), guide("supplements-and-medicines")],
+    look: {
+      href: "/usana#stack",
+      title: "The stack builder",
+      note: "Add up what the products on this site contain together. It does not check medicines.",
+      kind: "tool",
+    },
+    icon: "hands",
+    tone: "sky",
+  },
+  {
     id: "workouts",
     verb: "get more from my workouts",
     question: "Does any supplement help with strength training?",
     // Creatine guide, opening summary.
     answer:
-      "In the trials we reviewed, creatine monohydrate has a steady safety record in healthy adults, the longest about two years, and its best-supported benefit is modest: a little more strength gain when it is paired with resistance training, including for older adults. The guide lays out the evidence; it does not tell you whether to take it.",
+      "For healthy adults, creatine monohydrate has a steady safety record in the trials we reviewed, the longest about two years. Its best-supported benefit is modest: a little more strength gain when it is paired with resistance training, including for older adults. The guide lays out the evidence. It does not tell you whether to take it.",
     tryThis:
       "Choose strength exercises you will actually repeat. In the trials, the benefit came with the training, not instead of it.",
     read: [guide("creatine"), guide("protein-and-fiber")],

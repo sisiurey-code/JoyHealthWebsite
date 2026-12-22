@@ -14,19 +14,19 @@ const standards = [
   },
   {
     title: "How we cite sources",
-    copy: "Health guides identify their sources and distinguish what a source says from our interpretation. Material updates receive a new review date; changing a date alone does not make an article current.",
+    copy: "Health guides list their sources and separate what a source says from our interpretation. Each guide and product page shows when it was last updated. That date moves when the facts or sources change, not when we reword a sentence.",
   },
   {
     title: "Who writes and reviews",
-    copy: "Joy Health is an educational publisher, not a medical practice. We do not assert clinical authority, and we identify qualified reviewers by name and credentials only when they actually participated.",
+    copy: "Joy Health is an educational publisher, not a medical practice. We do not claim clinical authority, and we name qualified reviewers and their credentials only when they actually took part.",
   },
   {
     title: "How we recommend products",
-    copy: "Products are compared using stated criteria, practical tradeoffs, and the available evidence.",
+    copy: "We compare products using stated criteria, practical tradeoffs, and the available evidence.",
   },
   {
     title: "How we correct errors",
-    copy: "Substantive errors are corrected promptly. When a correction changes the meaning of a guide, we note what changed rather than silently rewriting the record.",
+    copy: "We correct substantive errors promptly. When a correction changes the meaning of a guide, we say what changed instead of quietly rewriting the record.",
   },
 ];
 

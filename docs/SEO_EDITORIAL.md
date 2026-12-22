@@ -96,6 +96,12 @@ sources. Formatting, dependency updates, metadata edits, and indexing requests
 are not substantive reviews. Keep visible dates, the publication registry,
 Open Graph metadata, structured data, sitemap, and tests consistent.
 
+Each guide, product page, and `/usana` shows one "Last updated" date, taken from
+`dateModified` in the registry, or `datePublished` when nothing has changed
+since. Say why in a comment beside `dateModified`. Do not add read dates to
+source notes; git history records them. Date a statement only when it depends on
+the day it was checked, such as a certification listing or a label.
+
 For an error, check the cited evidence and related claims, correct misleading
 information promptly, and explain material corrections visibly with a date.
 Protect reporter privacy. Record what was reviewed and changed without silently

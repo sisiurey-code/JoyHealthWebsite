@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Citation } from "../../components/citation";
 import { GuideBreadcrumbs } from "../../components/guide-breadcrumbs";
 import { GuideContents } from "../../components/guide-contents";
+import { LastUpdated } from "../../components/last-updated";
 import { RelatedGuides } from "../../components/related-guides";
 import { JsonLd } from "../../components/json-ld";
 import {
   BALANCED_MEALS_GUIDE,
-  formatEditorialDate,
 } from "../../lib/publications";
 import {
   buildArticleJsonLd,
@@ -34,19 +34,15 @@ export default function BalancedMealsGuide() {
           <h1>{title}</h1>
           <p className="guide-dek">
             There is no Joy Health score for a perfect plate. This guide offers
-            a flexible way to notice what a meal already contains and decide
-            whether one practical addition would help. It does not prescribe
-            portions, calories, or an ideal meal shape.
+            a flexible way to notice what a meal already has and decide whether
+            one easy addition would help. You won&apos;t find portions, calorie
+            counts, or an ideal plate shape here.
           </p>
           <div className="guide-meta" role="group" aria-label="Article details">
             <p>
               Prepared by <strong>Joy Health</strong>
             </p>
-            <p>
-              <time dateTime={guide.datePublished}>
-                {`Published ${formatEditorialDate(guide.datePublished)}`}
-              </time>
-            </p>
+            <LastUpdated page={guide} />
           </div>
         </header>
 
@@ -56,26 +52,24 @@ export default function BalancedMealsGuide() {
           <h2 id="meaning-title">What makes a balanced meal?</h2>
           <div className="guide-copy">
             <p>
-              Joy Health uses <em>balanced meal</em> as practical shorthand for
-              a meal that combines more than one useful food role and still
-              leaves room for the foods, appetite, access, culture, and
-              preferences in front of you. It is not a federal definition or a
-              universal formula.
+              By <em>balanced meal</em> we mean one that combines more than one
+              kind of useful food and still leaves room for your appetite, your
+              culture, your preferences, and the food you can get. That is our
+              own shorthand, not a federal definition or a universal formula.
             </p>
             <p>
-              The advisory scientific report defines a dietary pattern by the
-              usual quantities and frequencies of foods and beverages over a
-              period or life stage. It also notes that patterns can be examined
-              at an eating occasion, such as breakfast or a snack.
-              <Citation source={1} /> Joy Health interprets that distinction to
-              mean a single meal can contribute to a broader pattern without
-              having to reproduce the whole pattern perfectly.
+              The scientific report that advised the federal guidelines defines
+              a dietary pattern by how much, and how often, people usually have
+              foods and drinks over a period or life stage. It adds that a
+              pattern can also be looked at within one occasion, such as
+              breakfast or a snack.
+              <Citation source={1} /> We read that to mean a single meal can add
+              to the bigger pattern without having to copy all of it.
             </p>
             <aside className="key-point" aria-label="Key point">
-              <strong>Begin with what is already there.</strong> A bowl, stew,
-              sandwich, plate, or shared set of dishes can all be the starting
-              point. Mixed dishes count; foods do not need separate
-              compartments.
+              <strong>Begin with what is already there.</strong> A bowl, a stew,
+              a sandwich, or a table of shared dishes can be the starting point.
+              Mixed dishes count, and nothing needs its own compartment.
             </aside>
           </div>
         </section>
@@ -84,42 +78,42 @@ export default function BalancedMealsGuide() {
           <h2 id="evidence-title">What the Dietary Guidelines and evidence can tell us</h2>
           <div className="guide-copy">
             <p>
-              The current federal policy names broad categories including
-              protein foods, dairy, vegetables, fruits, fats, and whole grains.
-              It also says calorie needs vary with individual characteristics
-              and activity.
-              <Citation source={2} /> That is population guidance, not a
-              personalized plate prescription.
+              Current federal policy names broad food groups, including protein
+              foods, dairy, vegetables, fruits, fats, and whole grains. It also
+              says calorie needs differ with individual characteristics and
+              activity.
+              <Citation source={2} /> That is guidance for a whole population,
+              not a plan for one person&apos;s plate.
             </p>
             <dl className="label-terms">
               <div>
                 <dt>Patterns, not perfection</dt>
                 <dd>
-                  The advisory report describes dietary patterns across time
-                  and says they are influenced by factors including food
-                  availability, cooking methods, socioeconomic conditions,
-                  population norms, preferences, and cultural foodways.
+                  The advisory report looks at how people eat over time. It says
+                  those patterns are shaped by food availability, cooking
+                  methods, social and economic conditions, shared norms,
+                  personal preference, and cultural foodways.
                   <Citation source={1} />
                 </dd>
               </div>
               <div>
                 <dt>Categories, not compartments</dt>
                 <dd>
-                  Federal policy identifies food categories, but it does not
-                  establish Joy Health&apos;s framework or require every category
-                  to appear in a separately divided plate at every meal.
+                  Federal policy names food categories. It does not ask you to
+                  fit every one onto a divided plate at every meal, and the
+                  approach in this guide is ours, not the government&apos;s.
                   <Citation source={2} />
                 </dd>
               </div>
               <div>
                 <dt>Models, not personal outcomes</dt>
                 <dd>
-                  Food pattern modeling illustrates how changing types or
-                  amounts of foods in an existing pattern might affect whether
-                  modeled nutrient needs are met.
-                  <Citation source={3} /> It is not a clinical trial and does
-                  not prove that this guide&apos;s meal-building method changes a
-                  person&apos;s health.
+                  Food pattern modeling works out how changing the types or
+                  amounts of food in a pattern might affect whether modeled
+                  nutrient needs are met.
+                  <Citation source={3} /> It is not a clinical trial, and it
+                  does not show that this guide&apos;s approach changes
+                  anyone&apos;s health.
                 </dd>
               </div>
             </dl>
@@ -133,37 +127,37 @@ export default function BalancedMealsGuide() {
               <li>
                 <h3>Name what is already in the meal.</h3>
                 <p>
-                  Start with the actual food, not an idealized diagram. Notice
-                  the broad categories present, including ingredients inside a
-                  mixed dish. There is no need to take the dish apart.
+                  Start with the food in front of you. Notice the broad groups
+                  in it, including the ingredients inside a mixed dish. There is
+                  no need to take the dish apart.
                 </p>
               </li>
               <li>
                 <h3>Look for combination and variety.</h3>
                 <p>
-                  Ask whether the meal draws from more than one category named
-                  in current guidance, such as a protein food, vegetables or
-                  fruit, a whole grain or other starchy food, dairy, or a source
-                  of fat. Not every meal needs every category. The guidelines
-                  also say to prioritize protein foods at every meal.
+                  See whether the meal draws on more than one food group, such
+                  as a protein food, vegetables or fruit, a whole grain or other
+                  starchy food, dairy, or a source of fat. Not every meal needs
+                  all of them. The guidelines do say to prioritize protein foods
+                  at every meal.
                   <Citation source={2} />
                 </p>
               </li>
               <li>
                 <h3>Choose one useful change, if any.</h3>
                 <p>
-                  If an addition fits your appetite, access, budget, and taste,
-                  choose the easiest one. If the meal already works for the
-                  occasion, leave it alone. This is Joy Health interpretation,
-                  not a clinical rule.
+                  If an addition suits your appetite, budget, and taste, and is
+                  easy to get, choose the simplest one. If the meal already
+                  works, leave it alone. This is our suggestion, not a clinical
+                  rule.
                 </p>
               </li>
               <li>
                 <h3>Return to the longer view.</h3>
                 <p>
-                  Consider variety across meals and days rather than turning
-                  one eating occasion into a pass or fail test. Dietary-pattern
-                  research looks beyond one isolated plate.
+                  Look for variety across meals and days instead of grading each
+                  plate. Research on dietary patterns looks well beyond a single
+                  meal.
                   <Citation source={1} />
                 </p>
               </li>
@@ -172,13 +166,12 @@ export default function BalancedMealsGuide() {
             <div className="worked-example">
               <p className="eyebrow">Different structures can work</p>
               <p>
-                Rice and beans with salsa and avocado; lentil soup with bread
-                and fruit; yogurt or a fortified alternative with oats, berries,
-                and nuts; and a noodle bowl with tofu or chicken and vegetables
-                do not share one plate shape. Each combines familiar foods in a
-                different structure. These examples illustrate the framework;
-                they are not personalized portions or claims of nutritional
-                equivalence.
+                Rice and beans with salsa and avocado. Lentil soup with bread
+                and fruit. Yogurt, or a fortified alternative, with oats,
+                berries, and nuts. A noodle bowl with tofu or chicken and
+                vegetables. No two share a plate shape, yet each combines
+                several familiar foods. They are examples, not personalized
+                portions, and we are not saying they are nutritionally equal.
               </p>
             </div>
           </div>
@@ -189,39 +182,36 @@ export default function BalancedMealsGuide() {
           <div className="guide-copy">
             <ul className="limit-list">
               <li>
-                <em>Balanced</em> has no single meaning in this guide beyond the
-                modest Joy Health definition above. It is not a nutrient score
-                or guarantee of a health outcome.
+                <em>Balanced</em> means only what we said above. It is not a
+                nutrient score or a promise about your health.
               </li>
               <li>
-                Federal policy is population guidance. It explicitly notes
-                that needs vary, and this guide does not turn its categories or
-                serving goals into personal targets.
+                Federal policy is guidance for a population. It says that needs
+                vary, and we have not turned its categories or serving goals
+                into personal targets.
                 <Citation source={2} />
               </li>
               <li>
-                The advisory report informed the federal process, but it is not
-                the final 2025–2030 policy. This guide keeps those evidence
-                roles separate.
-                <Citation source={2} />
-                <Citation source={1} />
+                The advisory report fed into the federal process, but it is not
+                the final 2025–2030 policy. We use each one for its own purpose.
+                <Citation source={2} /><Citation source={1} />
               </li>
               <li>
-                Food pattern models use structured assumptions and modeled
-                nutrient goals. They do not reproduce every real meal, access
-                constraint, preference, or individual response.
+                Food pattern models rest on structured assumptions and modeled
+                nutrient goals. They can&apos;t reproduce every real meal, budget,
+                preference, or individual response.
                 <Citation source={3} />
               </li>
               <li>
-                This guide excludes therapeutic diets, weight-loss plans,
-                pregnancy, children, eating-disorder treatment, and athletic
-                fueling.
+                This guide does not cover therapeutic diets, weight-loss plans,
+                pregnancy, children, eating-disorder treatment, or fueling for
+                sport.
               </li>
             </ul>
             <p>
-              If a medical condition, allergy, prescribed diet, or recovery
-              plan shapes what you eat, use qualified professional guidance
-              for decisions that depend on your circumstances.
+              If a medical condition, allergy, prescribed diet, or recovery plan
+              shapes what you eat, talk through any changes with a doctor or
+              registered dietitian.
             </p>
           </div>
         </section>
@@ -230,10 +220,11 @@ export default function BalancedMealsGuide() {
           <h2 id="sources-title">Sources we read</h2>
           <div className="guide-copy">
             <p>
-              All three sources were read on August 22, 2026. The current policy,
-              the earlier advisory scientific report, and food pattern modeling
-              have different roles. No health-outcome claim from these sources
-              is adopted in this guide.
+              Each of these sources does a different job. The Dietary Guidelines
+              are the current policy, the
+              earlier advisory scientific report explains dietary patterns, and
+              the modeling page describes a method. We did not use them to claim
+              that a meal changes your health.
             </p>
             <ol className="source-list">
               <li id="source-1">
@@ -244,12 +235,11 @@ export default function BalancedMealsGuide() {
                 <p>
                   Used for the definition and influences of dietary patterns.
                   Limitation: an advisory report submitted before the final
-                  policy. Its health-outcome reviews are outside this guide&apos;s
-                  claim set.
+                  policy. We did not use its reviews of health outcomes.
                 </p>
               </li>
               <li id="source-2">
-                <a href="https://cdn.realfood.gov/DGA.pdf">
+                <a href="https://www.realfood.gov/documents/DGA.pdf">
                   Dietary Guidelines for Americans, 2025–2030
                 </a>
                 <p>
@@ -257,7 +247,7 @@ export default function BalancedMealsGuide() {
                   Department of Agriculture. Used for current policy categories
                   and its statement that individual calorie needs vary.
                   Limitation: a brief population policy document, not an
-                  individualized plan or the test of this framework.
+                  individualized plan or a test of this guide&apos;s approach.
                 </p>
               </li>
               <li id="source-3">
@@ -285,9 +275,9 @@ export default function BalancedMealsGuide() {
           <div>
             <p>
               Joy Health is an educational publisher, not a medical practice.
-              The practical framework and examples are Joy Health
-              interpretation, checked against the claim-source record created
-              for this page. No external clinical reviewer participated.
+              The approach and the examples are our own interpretation, built
+              from the sources above. No external clinical reviewer
+              participated.
             </p>
             <Link href="/standards">Read our editorial standards</Link>
           </div>

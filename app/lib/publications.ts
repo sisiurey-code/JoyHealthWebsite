@@ -49,8 +49,8 @@ export const PUBLICATIONS = {
     title: "Nutrition guides: meals, labels, and supplements",
     description:
       "Accessible guides to meals, food labels, protein and fiber, carbohydrates and fats, hydration, electrolyte drinks, and supplements. Sources included.",
-    // Advanced when the creatine guide was added to the index.
-    dateModified: "2026-09-24",
+    // Advanced when the older-adult protein and medicines guides were added.
+    dateModified: "2026-12-21",
   },
 } as const satisfies Record<string, Publication>;
 
@@ -63,8 +63,10 @@ export const NUTRITION_GUIDES = [
     description:
       "A flexible framework for building everyday meals from familiar foods, with room for culture, budget, access, appetite, and preference.",
     summary:
-      "A flexible way to notice what a meal already contains and decide whether one practical addition would be useful.",
+      "A flexible way to notice what a meal already has and decide whether one easy addition would help.",
     datePublished: "2026-08-28",
+    // Added the guidelines' advice on protein foods at every meal.
+    dateModified: "2026-09-29",
   },
   {
     key: "protein-and-fiber",
@@ -74,8 +76,10 @@ export const NUTRITION_GUIDES = [
     description:
       "Which foods contribute protein, fiber, or both, how each appears on a Nutrition Facts label, and what the RDA, Adequate Intake, and Daily Value numbers mean.",
     summary:
-      "Separate definitions, food sources, label values, and reference systems for two nutrients that should not become one score.",
+      "What protein and fiber are, which foods supply them, and what the numbers on labels and in guidelines mean.",
     datePublished: "2026-08-28",
+    // Separated FDA's intrinsic-fiber examples from our inference.
+    dateModified: "2026-09-29",
   },
   {
     key: "reading-food-labels",
@@ -85,8 +89,10 @@ export const NUTRITION_GUIDES = [
     description:
       "Learn how to read a U.S. Nutrition Facts label: serving size, the 5% and 20% Daily Value rule, added sugars, ingredients, and allergens.",
     summary:
-      "A repeatable way to interpret the serving basis, percent Daily Value, ingredients, and allergen information on FDA-regulated packaged foods in the United States.",
+      "How to read the serving size, percent Daily Value, ingredients, and allergen information on FDA-regulated packaged foods in the United States.",
     datePublished: "2026-08-28",
+    // Added the 2,000-calorie basis and corrected the allergen-statement limits.
+    dateModified: "2026-09-29",
   },
   {
     key: "carbohydrates-and-fats",
@@ -96,8 +102,10 @@ export const NUTRITION_GUIDES = [
     description:
       "Total Carbohydrate, Dietary Fiber, Added Sugars, Saturated Fat, Trans Fat: what each label term means, which foods supply them, and why the replacement matters.",
     summary:
-      "Open the umbrella terms, read their label subcategories, and keep the replacement food or nutrient in view.",
+      "What the carbohydrate and fat lines on a label mean, and why it matters what you swap in when you cut something back.",
     datePublished: "2026-08-28",
+    // Re-read the Dietary Guidelines; expanded and corrected the policy summary.
+    dateModified: "2026-09-29",
   },
   {
     key: "hydration",
@@ -107,7 +115,7 @@ export const NUTRITION_GUIDES = [
     description:
       "The 2.7- and 3.7-liter adult reference values count plain water, other beverages, and food. Learn what total water means and why needs vary.",
     summary:
-      "Distinguish total water from plain water, and read the adult reference values alongside how they were derived and what they leave out.",
+      "What counts toward total water, where the adult reference values come from, and what they leave out.",
     datePublished: "2026-08-28",
   },
   {
@@ -118,7 +126,7 @@ export const NUTRITION_GUIDES = [
     description:
       "FDA does not approve supplements before sale. Learn how to read a Supplement Facts label, what a quality seal proves, and how to match evidence to a claim.",
     summary:
-      "Separate what a label declares from marketing claims, supporting evidence, product identity, and personal safety.",
+      "How to check a supplement one question at a time: its label, its claims, the research, its quality, and its safety.",
     datePublished: "2026-08-28",
   },
   {
@@ -129,8 +137,10 @@ export const NUTRITION_GUIDES = [
     description:
       "Learn when plain water may cover the job, when electrolyte context changes, and how to compare sodium, potassium, carbohydrate, and serving size.",
     summary:
-      "Carry the hydration and supplement-reading skills into powders, sports drinks, and mixed-purpose active-nutrition products.",
+      "How to tell what a sports drink or electrolyte powder is for, what else is in it, and when water and meals may be enough.",
     datePublished: "2026-08-29",
+    // Sourced the one-hour guidance and the interaction note.
+    dateModified: "2026-09-29",
   },
   {
     key: "creatine",
@@ -140,8 +150,32 @@ export const NUTRITION_GUIDES = [
     description:
       "Creatine with strength training adds a small strength gain, including in older adults. What trials show on kidneys, water weight, hair, women, and memory.",
     summary:
-      "Separate the well-supported strength finding from the preliminary claims, and read the safety record, including the kidney-test caveat, in context.",
+      "What trials found for strength, which claims are still preliminary, and how to read the safety record, including the kidney-test caveat.",
     datePublished: "2026-09-24",
+    // Re-read the FDA letter; corrected the bone, stomach, and weight findings.
+    dateModified: "2026-09-29",
+  },
+  {
+    key: "protein-for-older-adults",
+    topic: "Protein after 60",
+    path: "/nutrition/protein-for-older-adults",
+    title: "How much protein do you need after 60?",
+    description:
+      "Protein ranges for older adults in grams by body weight, what trials show with and without strength exercise, and who should ask a doctor first.",
+    summary:
+      "Three published protein ranges worked out in grams a day, what trials found with and without exercise, and how to start with food.",
+    datePublished: "2026-12-21",
+  },
+  {
+    key: "supplements-and-medicines",
+    topic: "Supplements and medicines",
+    path: "/nutrition/supplements-and-medicines",
+    title: "Which supplements interact with common medicines?",
+    description:
+      "What drug labels and NIH say about supplements with warfarin, Eliquis, levothyroxine, and other medicines, plus a checklist for yourself or a parent.",
+    summary:
+      "Which supplements the labels of common medicines warn about, and how to build one list to take to a pharmacist.",
+    datePublished: "2026-12-21",
   },
 ] as const satisfies readonly NutritionGuide[];
 
@@ -168,6 +202,8 @@ export const HYDRATION_GUIDE = getGuide("hydration");
 export const SUPPLEMENT_EVIDENCE_GUIDE = getGuide("supplement-evidence-and-safety");
 export const ELECTROLYTE_DRINKS_GUIDE = getGuide("electrolyte-drinks");
 export const CREATINE_GUIDE = getGuide("creatine");
+export const OLDER_ADULT_PROTEIN_GUIDE = getGuide("protein-for-older-adults");
+export const SUPPLEMENTS_AND_MEDICINES_GUIDE = getGuide("supplements-and-medicines");
 
 /**
  * Editorial adjacency between guides. Each list is ordered by how directly the
@@ -176,13 +212,15 @@ export const CREATINE_GUIDE = getGuide("creatine");
  */
 const RELATED_GUIDE_KEYS = {
   "building-balanced-meals": ["protein-and-fiber", "carbohydrates-and-fats", "reading-food-labels"],
-  "protein-and-fiber": ["building-balanced-meals", "carbohydrates-and-fats", "reading-food-labels"],
+  "protein-and-fiber": ["building-balanced-meals", "protein-for-older-adults", "reading-food-labels"],
   "reading-food-labels": ["carbohydrates-and-fats", "protein-and-fiber", "supplement-evidence-and-safety"],
   "carbohydrates-and-fats": ["reading-food-labels", "protein-and-fiber", "building-balanced-meals"],
   hydration: ["electrolyte-drinks", "building-balanced-meals", "reading-food-labels"],
-  "supplement-evidence-and-safety": ["reading-food-labels", "creatine", "electrolyte-drinks"],
+  "supplement-evidence-and-safety": ["supplements-and-medicines", "reading-food-labels", "creatine"],
   "electrolyte-drinks": ["hydration", "supplement-evidence-and-safety", "creatine"],
-  creatine: ["supplement-evidence-and-safety", "protein-and-fiber", "electrolyte-drinks"],
+  creatine: ["protein-for-older-adults", "supplement-evidence-and-safety", "electrolyte-drinks"],
+  "protein-for-older-adults": ["protein-and-fiber", "creatine", "supplements-and-medicines"],
+  "supplements-and-medicines": ["supplement-evidence-and-safety", "protein-for-older-adults", "creatine"],
 } as const satisfies Record<GuideKey, readonly GuideKey[]>;
 
 export function getRelatedGuides(guide: Pick<NutritionGuide, "key">) {
@@ -198,6 +236,15 @@ export const INDEXABLE_PUBLICATIONS = [
   ...NUTRITION_GUIDES,
   ...SUPPLEMENT_PRODUCTS,
 ] as const satisfies readonly Publication[];
+
+/**
+ * The date a page shows as "Last updated", and its sitemap date. Set
+ * `dateModified` when a page's facts or sources change, never for rewording,
+ * styling, or a rebuild.
+ */
+export function lastUpdated(publication: Pick<Publication, "path" | "dateModified" | "datePublished">) {
+  return publication.dateModified ?? publication.datePublished;
+}
 
 export function formatEditorialDate(isoDate: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {

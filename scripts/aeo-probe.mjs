@@ -23,6 +23,9 @@ const PROBES = [
   ["Does CoQ10 interact with warfarin?", /warfarin/],
   ["Should women take creatine?", /postmenopausal|women/i],
   ["How many CellSentials tablets a day?", /twice (a day|daily)/i],
+  ["How much protein does a senior need per day?", /1\.0 to 1\.2 g/],
+  ["What supplements should not be taken with blood thinners?", /ginkgo|St\. John/i],
+  ["Can I take calcium with levothyroxine?", /4 hours/],
   ["What does the 5% and 20% Daily Value rule mean?", /5%[\s\S]*20%/],
 ];
 

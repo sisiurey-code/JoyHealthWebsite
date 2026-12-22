@@ -643,7 +643,8 @@ img {
 .goal-hero-inner:has(.goal-option:nth-of-type(1) input:checked) .goal-reply:not(:nth-child(1)),
 .goal-hero-inner:has(.goal-option:nth-of-type(2) input:checked) .goal-reply:not(:nth-child(2)),
 .goal-hero-inner:has(.goal-option:nth-of-type(3) input:checked) .goal-reply:not(:nth-child(3)),
-.goal-hero-inner:has(.goal-option:nth-of-type(4) input:checked) .goal-reply:not(:nth-child(4)) {
+.goal-hero-inner:has(.goal-option:nth-of-type(4) input:checked) .goal-reply:not(:nth-child(4)),
+.goal-hero-inner:has(.goal-option:nth-of-type(5) input:checked) .goal-reply:not(:nth-child(5)) {
   display: none;
 }
 
@@ -2524,12 +2525,6 @@ div.usana-overlap-note {
   gap: clamp(3rem, 7vw, 6rem);
 }
 
-.usana-sources header > p:last-child {
-  max-width: 420px;
-  color: var(--ink-soft);
-  font-size: 0.97rem;
-}
-
 .usana-source-list {
   margin-top: 0;
 }
@@ -2914,11 +2909,13 @@ div.usana-overlap-note {
   border-top: 1px solid var(--line);
 }
 
-.guide-meta strong {
+.guide-meta strong,
+.guide-meta time {
   display: block;
   margin-top: 0.1rem;
   color: var(--ink);
   font-size: 1rem;
+  font-weight: 700;
 }
 
 .guide-contents {

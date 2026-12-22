@@ -175,25 +175,25 @@ export const USANA_PRODUCT_CATALOG = [
     key: "cellsentials",
     name: "CellSentials",
     description:
-      "Core Minerals and Vita-Antioxidant, the flagship daily nutrition system, with a company-reported 2026 ConsumerLab seal for label accuracy, purity, and potency.",
+      "Core Minerals and Vita-Antioxidant, the two bottles in USANA's flagship daily system, with a company-reported 2026 ConsumerLab seal for label accuracy, purity, and potency.",
   },
   {
     key: "healthpak",
     name: "HealthPak",
     description:
-      "Daily packets that package CellSentials with MagneCal D and the CellSentials Booster.",
+      "Daily packets that put CellSentials, MagneCal D, and the CellSentials Booster together.",
   },
   {
     key: "procosa",
     name: "Procosa",
     description:
-      "A targeted combination built around vegetarian glucosamine, vitamin C, and curcumin.",
+      "A formula built around vegetarian glucosamine, vitamin C, and curcumin.",
   },
   {
     key: "biomega",
     name: "BiOmega",
     description:
-      "A fish-oil product providing concentrated omega-3 fatty acids plus vitamin D, named in the current NSF/ANSI 173 listing.",
+      "A fish-oil product with concentrated omega-3 fatty acids and vitamin D, named in the current NSF/ANSI 173 listing.",
   },
   {
     key: "magnecal",
@@ -205,19 +205,19 @@ export const USANA_PRODUCT_CATALOG = [
     key: "coquinone",
     name: "CoQuinone 30",
     description:
-      "Coenzyme Q10 and alpha-lipoic acid on a short U.S. label that also identifies soy and gelatin.",
+      "Coenzyme Q10 and alpha-lipoic acid on a short U.S. label that also lists soy and gelatin.",
   },
   {
     key: "clearProtein",
     name: "Clear Protein + Creatine Mix",
     description:
-      "A 50-calorie serving combining 10 grams of clear whey protein isolate, 5 grams of creatine monohydrate, and more than 600 milligrams of electrolytes.",
+      "A 50-calorie serving that combines 10 g of clear whey protein isolate, 5 g of creatine monohydrate, and more than 600 mg of electrolytes.",
   },
   {
     key: "coreAminos",
     name: "Core Aminos",
     description:
-      "A lemonade-flavored drink mix combining essential amino acids with HMB, introduced in 2025.",
+      "A lemonade-flavored drink mix that combines essential amino acids with HMB, introduced in 2025.",
   },
 ] as const satisfies readonly {
   key: keyof typeof USANA_PRODUCT_IMAGES;

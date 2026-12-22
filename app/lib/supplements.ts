@@ -29,6 +29,8 @@ export const SUPPLEMENT_PRODUCTS = [
     summary:
       "The two-bottle daily system as text, with daily totals, the niacin upper limit, and its NSF listing.",
     datePublished: "2026-09-24",
+    // Compared preformed vitamin A with the pregnancy limit.
+    dateModified: "2026-09-29",
   },
   {
     key: "healthpak",
@@ -41,6 +43,8 @@ export const SUPPLEMENT_PRODUCTS = [
     summary:
       "The current packet label as text, the magnesium and niacin totals at two packets a day, and how it overlaps CellSentials.",
     datePublished: "2026-09-24",
+    // Compared preformed vitamin A with the pregnancy limit.
+    dateModified: "2026-09-29",
   },
   {
     key: "procosa",
@@ -65,6 +69,8 @@ export const SUPPLEMENT_PRODUCTS = [
     summary:
       "The fish-oil label as text: EPA, DHA, and vitamin D per serving, the fish allergen line, and its NSF listing.",
     datePublished: "2026-09-24",
+    // Narrowed the FDA fish-oil conclusion to what the letter says.
+    dateModified: "2026-09-29",
   },
   {
     key: "magnecal",
@@ -77,6 +83,8 @@ export const SUPPLEMENT_PRODUCTS = [
     summary:
       "Daily calcium, magnesium, and vitamin D at the label directions, and why the magnesium total matters.",
     datePublished: "2026-09-24",
+    // Added the difference between label item numbers.
+    dateModified: "2026-09-29",
   },
   {
     key: "coquinone",
@@ -113,6 +121,8 @@ export const SUPPLEMENT_PRODUCTS = [
     summary:
       "The amino acid and HMB amounts as text, the calcium line's %DV error, and what is known about HMB.",
     datePublished: "2026-09-24",
+    // Added the tryptophan and antidepressant caution.
+    dateModified: "2026-12-21",
   },
 ] as const satisfies readonly SupplementProduct[];
 

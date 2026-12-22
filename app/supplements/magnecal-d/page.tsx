@@ -22,10 +22,10 @@ const sources = [
     title: "MagneCal D product data (the How to Use text on USANA's product page)",
     url: "https://api.usana.com/cart/productGroup/byProduct/120.010103",
     publisher: "USANA Health Sciences",
-    note: "The data behind USANA's MagneCal D product page, used only for its directions, which differ from the printed label. Read September 23, 2026.",
+    note: "The data behind USANA's MagneCal D product page, used only for its directions, which differ from the printed label.",
   },
   USANA_MAGNECAL_CONSUMERLAB,
-  odsSheet("Magnesium", "Magnesium", "Used for the supplemental magnesium upper limit, effects of high doses, forms that often cause diarrhea, kidney function, spacing from medicines, adult RDAs, U.S. intakes, and food sources. RDAs, U.S. intake data, and food sources re-read September 24, 2026."),
+  odsSheet("Magnesium", "Magnesium", "Used for the supplemental magnesium upper limit, effects of high doses, forms that often cause diarrhea, kidney function, spacing from medicines, adult RDAs, U.S. intakes, and food sources."),
   odsSheet("Calcium", "Calcium", "Used for kidney stones, cardiovascular questions, and spacing calcium carbonate from levothyroxine."),
   odsSheet("Vitamin D", "VitaminD", "Used for combining vitamin D with calcium supplements and with thiazide diuretics."),
 ] as const;
@@ -87,8 +87,8 @@ export default function MagneCalDPage() {
           <p>
             Many people in the United States eat less magnesium than the
             recommended 400 to 420 mg a day for men and 310 to 320 mg for women.
-            Green leafy
-            vegetables, legumes, nuts, seeds, and whole grains are good sources,
+            Green leafy vegetables, legumes, nuts, seeds, and whole grains are
+            good sources,
             and magnesium from food does not pose a risk in healthy people
             because the kidneys eliminate the excess.
             <Citation source={5} />
@@ -109,9 +109,10 @@ export default function MagneCalDPage() {
       testing={
         <>
           <p>
-            Yes. MagneCal D is certified to NSF/ANSI 173: NSF&apos;s official listing for USANA&apos;s
-            Salt Lake City facility names MagneCal™ D under NSF/ANSI 173, with
-            a recommended daily serving of 4 tablets.
+            Yes. MagneCal D is certified to NSF/ANSI 173, the dietary supplement
+            standard. NSF&apos;s official listing for USANA&apos;s Salt Lake
+            City facility names MagneCal™ D, with a recommended daily serving of
+            4 tablets.
             <Citation source={2} /> USANA also announced in November 2025 that
             MagneCal D earned the ConsumerLab.com Seal of Approval after
             testing showed it delivered its claimed calcium, magnesium, vitamin
@@ -122,7 +123,7 @@ export default function MagneCalDPage() {
           <p className="usana-interpretation">
             <strong>Joy Health interpretation:</strong> both checks ask whether
             the tablets match their label. They do not change the magnesium
-            arithmetic above.
+            total above.
           </p>
         </>
       }
@@ -169,7 +170,7 @@ export default function MagneCalDPage() {
           </li>
         </>
       }
-      relatedGuides={["supplement-evidence-and-safety", "reading-food-labels"]}
+      relatedGuides={["supplements-and-medicines", "supplement-evidence-and-safety", "reading-food-labels"]}
     />
   );
 }

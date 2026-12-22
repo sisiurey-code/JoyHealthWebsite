@@ -129,7 +129,7 @@ export function buildArticleJsonLd(
  * neither prices nor review scores.
  */
 export function buildSupplementJsonLd(
-  product: Pick<SupplementProduct, "key" | "path" | "name" | "title" | "description" | "datePublished">,
+  product: Pick<SupplementProduct, "key" | "path" | "name" | "title" | "description" | "datePublished" | "dateModified">,
   sources: readonly CitedSource[],
 ) {
   const canonicalUrl = absoluteUrl(product.path);
@@ -157,6 +157,7 @@ export function buildSupplementJsonLd(
         author: organizationReference,
         publisher: organizationReference,
         datePublished: product.datePublished,
+        ...(product.dateModified ? { dateModified: product.dateModified } : {}),
         primaryImageOfPage: { "@type": "ImageObject", url: image },
         about: { "@id": `${canonicalUrl}#supplement` },
         mentions: [...topics.about, ...(topics.mentions ?? [])].map(entityThing),
@@ -307,7 +308,7 @@ export function buildGuideMetadata(
  * image.
  */
 export function buildSupplementMetadata(
-  product: Pick<SupplementProduct, "key" | "path" | "title" | "description" | "datePublished">,
+  product: Pick<SupplementProduct, "key" | "path" | "title" | "description" | "datePublished" | "dateModified">,
 ): Metadata {
   const title = `${product.title} | ${SITE_NAME}`;
   const { description } = product;
@@ -324,6 +325,7 @@ export function buildSupplementMetadata(
       title,
       description,
       publishedTime: product.datePublished,
+      ...(product.dateModified ? { modifiedTime: product.dateModified } : {}),
       images: [{ url: absoluteUrl(image.src), width: image.width, height: image.height, alt: image.alt }],
     },
     twitter: {

@@ -91,7 +91,7 @@ export default function ClearProteinCreatinePage() {
             weight gain from water retention.
             <Citation source={2} /> Our{" "}
             <Link href="/nutrition/creatine">creatine guide</Link> covers kidney
-            blood tests, pregnancy, and who should ask a clinician first.
+            blood tests, pregnancy, and who should ask a doctor first.
           </li>
           <li>
             <strong>Protein.</strong> No upper limit is set for protein, but
@@ -106,7 +106,7 @@ export default function ClearProteinCreatinePage() {
           </li>
         </>
       }
-      relatedGuides={["creatine", "electrolyte-drinks", "protein-and-fiber"]}
+      relatedGuides={["creatine", "protein-for-older-adults", "electrolyte-drinks"]}
     />
   );
 }
